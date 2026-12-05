@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kimya 9. Sınıf - Tema 1: Etkileşim Testleri</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#e6fcf5,#e7f5ff 50%,#fff9db);color:#2b2d42;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(60,100,180,.15);padding:22px;width:100%;max-width:680px;margin-top:8px}
+h1{margin:0 0 6px;font-size:26px;background:linear-gradient(90deg,#339af0,#845ef7,#ff6b6b,#ffa94d,#51cf66);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{line-height:1.5;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.t{border:0;border-radius:16px;padding:14px;text-align:left;font-size:15px;font-weight:600;cursor:pointer;color:#2b2d42;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.t small{font-weight:700;background:#fff;border-radius:99px;padding:3px 9px;flex:none}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px;gap:6px}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b6b,#ffd43b,#51cf66,#339af0);transition:width .3s}
+.q{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:16px;cursor:pointer;color:#2b2d42}
+.opt b{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.o0{background:#ffe3e3}.o1{background:#fff3bf}.o2{background:#d3f9d8}.o3{background:#d0ebff}
+.opt.ok{background:#51cf66;color:#fff;border-color:#2f9e44}
+.opt.no{background:#ff6b6b;color:#fff;border-color:#c92a2a}
+.btn{background:linear-gradient(90deg,#339af0,#845ef7);color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.g{background:#adb5bd}
+.msg{min-height:24px;font-weight:700;margin:4px 0}
+.big{font-size:52px;font-weight:800;text-align:center;margin:8px 0}
+footer{margin-top:auto;padding-top:24px;font-size:11px;color:#8b8fa8;text-align:center;width:100%}
+.hide{display:none}
+</style></head>
+<body>
+<div class="card" id="menu">
+<h1>⚗️ 9. Sınıf Kimya</h1>
+<p><b>1. TEMA: ETKİLEŞİM</b> — Bir konu seç, 10 soruluk testi çöz!</p>
+<div class="grid" id="grid"></div>
+</div>
+<div class="card hide" id="game">
+<div class="top"><span id="ttl"></span><span id="no"></span><span id="sc"></span><span id="st"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p class="q" id="q"></p>
+<div id="ops"></div>
+<div class="msg" id="msg"></div>
+<button class="btn hide" id="nx" onclick="next()">Sonraki ➜</button>
+<button class="btn g" onclick="menu()">☰ Konular</button>
+</div>
+<div class="card hide" id="end">
+<h1 id="et"></h1>
+<div class="big" id="fs"></div>
+<p id="fm" style="text-align:center"></p>
+<div style="text-align:center"><button class="btn" onclick="start(cur)">Tekrar 🔁</button><button class="btn g" onclick="menu()">☰ Konular</button></div>
+</div>
+<div style="text-align:center;margin-top:18px"><a href="index.html" style="display:inline-block;background:#fff;color:#5f3dc4;border:2px solid #d0bfff;border-radius:99px;padding:8px 20px;font-size:14px;font-weight:700;text-decoration:none">🏠 Sınıf Seçimi</a></div>
+<footer>1982</footer>
+<script>
+const T=[
+["1.1 Kimya Hayattır: Günlük Hayatta Kimya",`Maddenin yapısını, özelliklerini ve değişimlerini inceleyen bilim dalı?|Astronomi|Coğrafya|Jeoloji|Kimya|3
+Canlılardaki kimyasal olayları inceleyen kimya alt disiplini?|Biyokimya|Anorganik kimya|Nükleer kimya|Analitik kimya|0
+Maddelerin cinsini ve miktarını belirleyen alt disiplin?|Organik kimya|Polimer kimyası|Biyokimya|Analitik kimya|3
+Karbon bileşiklerini inceleyen alt disiplin hangisidir?|Fizikokimya|Analitik kimya|Anorganik kimya|Organik kimya|3
+Hangisi kimyanın günlük hayata katkısına örnektir?|Yıldızların hareketi|Depremlerin oluşumu|Temizlik malzemeleri ve ilaçların üretimi|Bulutların hareketi|2
+Kimyasal ürünler hakkında güvenilir bilgiye nereden ulaşılır?|Ürün etiketi ve resmî kaynaklardan|Söylentilerden|Tahminlerden|Reklam sloganlarından|0
+Nobel Kimya Ödülü'nü 2015'te alan Türk bilim insanı?|Aziz Sancar|Ali Fuat Başgil|Feza Gürsey|Cahit Arf|0
+Ürün etiketleri neden okunmalıdır?|Fiyatı öğrenmek için|Rengini beğenmek için|İçerik ve kullanım uyarılarını öğrenmek için|Ambalajı saklamak için|2
+Hangisi kimya alanında bir meslektir?|Kimyager|Arkeolog|Meteorolog|Haritacı|0
+Maddelerin değişimini enerjiyle birlikte inceleyen alt disiplin?|Analitik kimya|Biyokimya|Fizikokimya|Organik kimya|2`],
+["1.2 Kimyasal Maddelerin Kullanımı ve Güvenlik",`Laboratuvarda bir madde koklanırken ne yapılır?|Derin nefes alınır|Elle yelpazelenerek dikkatle koklanır|Doğrudan burna tutulur|Tadılarak denenir|1
+Asit seyreltilirken hangisi doğrudur?|Su hızla asite dökülür|Önce asit şişeye konur|Asit yavaşça suya eklenir|Fark etmez|2
+Hangisi kişisel koruyucu ekipmandır?|Şapka|Telefon|Kulaklık|Gözlük, eldiven, önlük|3
+Yanıcı maddeler nasıl saklanmalıdır?|Güneşte|Sıcak ortamda|Ocağın yanında|Ateş ve ısı kaynağından uzakta|3
+Çamaşır suyu ile tuz ruhunu (HCl) karıştırmak neye yol açar?|Hiçbir etkiye|Köpürmeye ve temizliğe|Zehirli klor gazı çıkışına|Daha iyi temizliğe|2
+Yanıcı madde piktogramı hangi simgeyi taşır?|Alev|Kuru kafa|Ağaç ve balık|Ünlem|0
+Zehirli madde piktogramındaki simge?|Ağaç|Alev|Gaz tüpü|Kuru kafa ve çapraz kemik|3
+Aşındırıcı (korozif) madde piktogramındaki simge?|Alev|Patlayan bomba|Metal ve ele damlayan sıvı|Kuru kafa|2
+Çevreye zararlı madde piktogramındaki simge?|Alev|Ünlem|Ölü ağaç ve balık|Gaz tüpü|2
+Kimyasal atıklar nereye atılmalıdır?|Uygun atık kaplarına|Çöpe|Lavaboya|Toprağa|0`],
+["1.3 Atom Teorileri ve Atomun Yapısı",`Atomun bölünemeyen en küçük taneciği olduğunu ileri süren bilim insanı?|Dalton|Rutherford|Thomson|Bohr|0
+Elektronu keşfeden bilim insanı kimdir?|Thomson|Rutherford|Bohr|Dalton|0
+Üzümlü kek modeli kime aittir?|Rutherford|Bohr|Thomson|Dalton|2
+Atomda küçük, yoğun ve pozitif yüklü bir çekirdek olduğunu bulan?|Planck|Thomson|Dalton|Rutherford|3
+Elektronların belirli enerji düzeylerinde bulunduğunu söyleyen atom modeli?|Dalton modeli|Rutherford modeli|Thomson modeli|Bohr atom modeli|3
+Protonun yükü nedir?|Yüksüz|Negatif (−1)|Pozitif (+1)|+2|2
+Nötronun yükü nedir?|Negatiftir|Yüksüzdür|+2|Pozitiftir|1
+Elektronun kütlesi proton ve nötrona göre nasıldır?|Çok büyüktür|Eşittir|Çok daha küçüktür|Biraz büyüktür|2
+Modern atom teorisinde elektronun bulunma olasılığının yüksek olduğu bölge?|Katman çizgisi|Çekirdek|Orbital|Yörünge|2
+Elektronun yeri ve hızının aynı anda kesin belirlenemeyeceğini söyleyen ilke?|Hund kuralı|Aufbau ilkesi|Heisenberg belirsizlik ilkesi|Pauli dışlama ilkesi|2`],
+["1.4 Atom Orbitalleri ve Bağıl Enerjileri",`s orbitalinin şekli nasıldır?|Yonca yaprağı|Çubuk|Halter|Küresel|3
+Bir p alt katmanında kaç orbital vardır?|3|1|7|5|0
+Bir d alt katmanında kaç orbital vardır?|7|5|1|3|1
+Bir f alt katmanında kaç orbital vardır?|9|5|7|3|2
+Aynı katmanda enerjisi en düşük alt katman hangisidir?|d|p|f|s|3
+Hangi sıralama enerji bakımından küçükten büyüğe doğrudur?|3s < 2s < 1s < 2p|2s < 1s < 3s < 2p|1s < 2s < 2p < 3s|2p < 2s < 1s < 3s|2
+4s orbitali 3d orbitaline göre nasıldır?|Karşılaştırılamaz|Daha yüksek enerjilidir|Eşit enerjilidir|Daha düşük enerjilidir|3
+s alt katmanı en fazla kaç elektron alır?|10|2|14|6|1
+p alt katmanı en fazla kaç elektron alır?|2|14|10|6|3
+d alt katmanı en fazla kaç elektron alır?|6|2|14|10|3`],
+["1.5 Elektronların Orbitallere Yerleşimi",`Elektronların enerjisi düşük orbitalden başlayarak yerleşmesi hangi ilkedir?|Aufbau ilkesi|Heisenberg ilkesi|Pauli dışlama ilkesi|Hund kuralı|0
+Bir orbitalde en çok iki elektron bulunur ve bunlar zıt spinlidir. Bu hangi ilkedir?|Pauli dışlama ilkesi|Aufbau ilkesi|Hund kuralı|Dalton ilkesi|0
+Aynı enerjili orbitallere elektronların önce teker teker yerleşmesi hangi kuraldır?|Pauli dışlama ilkesi|Aufbau ilkesi|Hund kuralı|Bohr kuralı|2
+₁₇Cl atomunun elektron dizilimi hangisidir?|1s² 2s² 2p⁶ 3s⁷|1s² 2s² 2p⁶ 3s² 3p⁵|1s² 2s² 2p⁶ 3s² 3p⁶|1s² 2s² 2p⁶ 3s² 3p³|1
+₁₁Na atomunun valans elektron sayısı kaçtır?|7|1|11|2|1
+₈O atomunun 2p orbitallerindeki elektron sayısı kaçtır?|4|6|8|2|0
+₁₉K atomunun son elektronu hangi orbitaldedir?|4s|4p|3p|3d|0
+₂₄Cr atomunun kararlı elektron dizilimi hangisidir?|[Ar] 4s² 3d⁴|[Ar] 3d⁶|[Ar] 4s¹ 3d⁵|[Ar] 4s² 3d³|2
+Valans elektronları hangileridir?|Nötronlar|Çekirdeğe en yakın elektronlar|Son katmandaki elektronlar|Tüm elektronlar|2
+₁₀Ne atomunun valans elektron sayısı kaçtır?|10|2|8|6|2`],
+["1.6 Periyodik Tabloda Yer Bulma",`Bir elementin periyot numarası neye göre belirlenir?|Proton sayısına|Nötron sayısına|Valans elektron sayısına|Elektron bulunan en yüksek katman sayısına|3
+A grubu elementlerinde grup numarası neyi gösterir?|Katman sayısını|Atom kütlesini|Valans elektron sayısını|Nötron sayısını|2
+₁₁Na hangi grup ve periyottadır?|1A grubu, 3. periyot|2A grubu, 3. periyot|3A grubu, 3. periyot|1A grubu, 2. periyot|0
+₁₇Cl hangi gruptadır?|7A grubu (17. grup)|6A grubu|8A grubu|5A grubu|0
+1A grubunun (H hariç) özel adı nedir?|Soy gazlar|Toprak alkali metaller|Halojenler|Alkali metaller|3
+2A grubunun özel adı nedir?|Soy gazlar|Toprak alkali metaller|Halojenler|Alkali metaller|1
+7A grubunun özel adı nedir?|Soy gazlar|Halojenler|Alkali metaller|Toprak alkali metaller|1
+8A grubunun özel adı nedir?|Halojenler|Toprak metalleri|Soy gazlar|Alkali metaller|2
+d bloğundaki elementlere ne denir?|Halojenler|Soy gazlar|Geçiş elementleri|Alkali metaller|2
+₂₀Ca hangi gruptadır?|2A grubu|3A grubu|1A grubu|8A grubu|0`],
+["1.7 İyon Oluşumu",`Elektron veren atom hangi iyonu oluşturur?|İzotop|Katyon (pozitif)|Nötr atom|Anyon (negatif)|1
+Elektron alan atom hangi iyonu oluşturur?|Katyon (pozitif)|Nötr atom|Anyon (negatif)|İzotop|2
+Na⁺ iyonunun elektron dizilimi hangisidir?|1s² 2s² 2p⁶ 3s²|1s² 2s² 2p⁶|1s² 2s² 2p⁶ 3s¹|1s² 2s² 2p⁵|1
+Cl⁻ iyonunun elektron sayısı kaçtır?|17|16|18|19|2
+Aynı elektron dizilimine sahip taneciklere ne denir?|İzotop|İzoton|İzobar|İzoelektronik|3
+Na⁺ ile Ne atomu arasındaki ilişki nedir?|İzotondur|İzoelektroniktir|İzotoptur|İzobardır|1
+Metaller genellikle hangi iyonu oluşturur?|Hiç iyon oluşturmaz|Katyon|Anyon|Radikal|1
+Ametaller genellikle hangi iyonu oluşturur?|Anyon|Nötr atom|Radikal|Katyon|0
+₁₂Mg atomunun kararlı iyonu hangisidir?|Mg³⁺|Mg⁺|Mg²⁻|Mg²⁺|3
+₈O atomunun kararlı iyonu hangisidir?|O²⁺|O²⁻|O⁻|O⁺|1`],
+["1.8 Periyodik Özellikler",`Aynı periyotta soldan sağa atom yarıçapı genellikle nasıl değişir?|Önce artar sonra sıfırlanır|Değişmez|Artar|Azalır|3
+Aynı grupta yukarıdan aşağıya atom yarıçapı nasıl değişir?|Sıfırlanır|Değişmez|Azalır|Artar|3
+İyonlaşma enerjisi nedir?|Bağ kırma enerjisi|Çekirdek enerjisi|Gaz hâlindeki nötr atomdan bir elektron koparmak için gereken enerji|Elektron alınca açığa çıkan enerji|2
+Aynı periyotta soldan sağa 1. iyonlaşma enerjisi genel olarak nasıl değişir?|Değişmez|Sıfırlanır|Artar|Azalır|2
+Aynı grupta yukarıdan aşağıya iyonlaşma enerjisi nasıl değişir?|Artar|Önce artar|Değişmez|Azalır|3
+Elektronegatifliği en yüksek element hangisidir?|Klor|Helyum|Flor|Oksijen|2
+Elektronegatiflik nedir?|Atomun kütlesi|Elektron koparma enerjisi|Bağ elektronlarını çekme eğilimi|Atomun çapı|2
+Aynı periyotta soldan sağa elektronegatiflik (soy gazlar hariç) nasıl değişir?|Azalır|Artar|Değişmez|Sıfırlanır|1
+Na ve Cl'den hangisinin atom yarıçapı daha büyüktür?|Cl|Eşittir|Karşılaştırılamaz|Na|3
+N'nin iyonlaşma enerjisinin O'dan büyük olmasının nedeni nedir?|Yarı dolu p orbitallerinin küresel simetri kararlılığı|N'nin daha büyük çapı|N'nin nötron sayısı|O'nun daha az protonu|0`]
+].map(([n,s])=>({n,q:s.split("\n").map(l=>{const a=l.split("|");return{q:a[0],o:a.slice(1,5),c:+a[5]}})}));
+const col=["#ffe3e3","#fff3bf","#d3f9d8","#d0ebff","#f3d9fa","#ffe8cc","#c5f6fa","#e5dbff","#ffdeeb","#d8f5a2","#fff0f6","#e6fcf5"];
+const SK=location.pathname.split("/").pop();let best={};try{best=JSON.parse(localStorage.getItem("best:"+SK)||"{}")}catch(e){}let cur,i,s,k,locked;
+const $=id=>document.getElementById(id);
+const IC=["🧪", "⚠️", "⚛️", "🌀", "🔢", "🧩", "⚡", "📈"];var G={"flask": "<path d=\"M-8-26H8M-6-26V-6L-24 22Q-27 28-20 28H20Q27 28 24 22L6-6V-26\" stroke=\"#12b886\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-16 12H16L22 22Q24 26 19 26H-19Q-24 26-22 22Z\" fill=\"#ffd43b\"/>", "atom": "<circle r=\"6\" fill=\"#ff6b6b\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#339af0\" stroke-width=\"3\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#845ef7\" stroke-width=\"3\" transform=\"rotate(60)\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#51cf66\" stroke-width=\"3\" transform=\"rotate(120)\"/>", "beaker": "<path d=\"M-18-24V20Q-18 26-12 26H12Q18 26 18 20V-24\" stroke=\"#339af0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-17 0H17V20Q17 25 12 25H-12Q-17 25-17 20Z\" fill=\"#74c0fc\"/>", "mol": "<circle cx=\"-14\" cy=\"8\" r=\"11\" fill=\"#ff8787\"/><circle cx=\"14\" cy=\"8\" r=\"11\" fill=\"#74c0fc\"/><circle cy=\"-16\" r=\"9\" fill=\"#ffd43b\"/><path d=\"M-9-2L-4-9M9-2L4-9\" stroke=\"#2b2d42\" stroke-width=\"3\"/>", "elem": "<rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffe8cc\" stroke=\"#ff922b\" stroke-width=\"4\"/><text x=\"0\" y=\"9\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#e8590c\" font-family=\"sans-serif\">Fe</text>"};
+function hero(){var mn=document.getElementById("menu");if(document.getElementById("hero"))return;var L={"kimya9_tema1":["flask","atom","mol","beaker"]}[SK.replace(".html","")]||["cell","dna","leaf","sun"];var d=document.createElement("div");d.id="hero";d.innerHTML='<svg viewBox="0 0 600 110" style="width:100%;height:auto;display:block;border-radius:20px;margin-bottom:12px"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#d0ebff"/></linearGradient></defs><rect width="600" height="110" fill="url(#hg)"/><circle cx="40" cy="20" r="8" fill="#ffd43b"/><circle cx="560" cy="90" r="10" fill="#b2f2bb"/><circle cx="300" cy="14" r="6" fill="#ffc9c9"/>'+L.map(function(n,i){return '<g transform="translate('+(95+i*140)+' 55)">'+G[n]+'</g>'}).join("")+'</svg>';mn.insertBefore(d,mn.firstChild)}
+function tot(){var a=0,m=0;T.forEach(function(t,n){m+=t.q.length;a+=best[n]||0});var e=document.getElementById("tot");if(!e){e=document.createElement("div");e.id="tot";e.style.cssText="margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff3bf;font-weight:700";var mn=document.getElementById("menu");mn.insertBefore(e,mn.children[2]||null)}e.textContent="🏆 Toplam Puan: "+a+" / "+m}
+function show(x){if(x==="menu"){tot();hero()}["menu","game","end"].forEach(n=>$(n).classList.toggle("hide",n!==x))}
+function menu(){const g=$("grid");g.innerHTML="";
+T.forEach((t,n)=>{const b=document.createElement("button");b.className="t";b.style.background=col[n];
+const a=document.createElement("span");a.textContent=(IC[n]||"📘")+" "+t.n;const m=document.createElement("small");m.textContent=best[n]!=null?"⭐ "+best[n]+"/"+t.q.length:t.q.length+" soru";
+b.append(a,m);b.onclick=()=>start(n);g.appendChild(b)});show("menu")}
+function start(n){cur=n;i=0;s=0;k=0;$("ttl").textContent=(IC[n]||"")+" "+T[n].n.split(" ")[0];show("game");load()}
+function load(){const d=T[cur].q[i];locked=false;
+$("no").textContent=(i+1)+"/"+T[cur].q.length;$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("pb").style.width=(i/T[cur].q.length*100)+"%";$("q").textContent=d.q;$("msg").textContent="";$("nx").classList.add("hide");$("ops").innerHTML="";
+d.o.forEach((t,n)=>{const b=document.createElement("button");b.className="opt o"+n;
+b.innerHTML="<b>"+"ABCD"[n]+"</b><span></span>";b.lastChild.textContent=t;b.onclick=()=>pick(n);$("ops").appendChild(b)})}
+function pick(n){if(locked)return;locked=true;
+const d=T[cur].q[i],bs=$("ops").children;[...bs].forEach(b=>b.disabled=true);bs[d.c].classList.add("ok");
+if(n===d.c){k++;s++;$("msg").textContent="✅ Doğru!"}else{k=0;bs[n].classList.add("no");$("msg").textContent="❌ Doğru cevap: "+"ABCD"[d.c]}
+$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("nx").textContent=i===T[cur].q.length-1?"Sonucu Gör 🏁":"Sonraki ➜";$("nx").classList.remove("hide")}
+function next(){i++;if(i>=T[cur].q.length){if(best[cur]==null||s>best[cur])best[cur]=s;try{localStorage.setItem("best:"+SK,JSON.stringify(best))}catch(e){}
+$("et").textContent=T[cur].n;$("fs").textContent="⭐ "+s+" / "+T[cur].q.length;
+$("fm").textContent=s===T[cur].q.length?"Tam puan! Mükemmel! 🏆":s>=T[cur].q.length*.7?"Çok iyi! 👏":s>=T[cur].q.length*.4?"Fena değil, tekrar dene 💪":"Konuyu tekrar edip yeniden dene 📖";show("end")}else load()}
+menu();
+</script>
+</body></html>

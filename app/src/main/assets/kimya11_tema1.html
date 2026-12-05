@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kimya 11. Sınıf - Tema 1: Etkileşim Testleri</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#e6fcf5,#e7f5ff 50%,#fff9db);color:#2b2d42;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(60,100,180,.15);padding:22px;width:100%;max-width:680px;margin-top:8px}
+h1{margin:0 0 6px;font-size:26px;background:linear-gradient(90deg,#339af0,#845ef7,#ff6b6b,#ffa94d,#51cf66);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{line-height:1.5;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.t{border:0;border-radius:16px;padding:14px;text-align:left;font-size:15px;font-weight:600;cursor:pointer;color:#2b2d42;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.t small{font-weight:700;background:#fff;border-radius:99px;padding:3px 9px;flex:none}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px;gap:6px}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b6b,#ffd43b,#51cf66,#339af0);transition:width .3s}
+.q{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:16px;cursor:pointer;color:#2b2d42}
+.opt b{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.o0{background:#ffe3e3}.o1{background:#fff3bf}.o2{background:#d3f9d8}.o3{background:#d0ebff}
+.opt.ok{background:#51cf66;color:#fff;border-color:#2f9e44}
+.opt.no{background:#ff6b6b;color:#fff;border-color:#c92a2a}
+.btn{background:linear-gradient(90deg,#339af0,#845ef7);color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.g{background:#adb5bd}
+.msg{min-height:24px;font-weight:700;margin:4px 0}
+.big{font-size:52px;font-weight:800;text-align:center;margin:8px 0}
+footer{margin-top:auto;padding-top:24px;font-size:11px;color:#8b8fa8;text-align:center;width:100%}
+.hide{display:none}
+</style></head>
+<body>
+<div class="card" id="menu">
+<h1>⚗️ 11. Sınıf Kimya</h1>
+<p><b>1. TEMA: ETKİLEŞİM</b> — Bir konu seç, 10 soruluk testi çöz!</p>
+<div class="grid" id="grid"></div>
+</div>
+<div class="card hide" id="game">
+<div class="top"><span id="ttl"></span><span id="no"></span><span id="sc"></span><span id="st"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p class="q" id="q"></p>
+<div id="ops"></div>
+<div class="msg" id="msg"></div>
+<button class="btn hide" id="nx" onclick="next()">Sonraki ➜</button>
+<button class="btn g" onclick="menu()">☰ Konular</button>
+</div>
+<div class="card hide" id="end">
+<h1 id="et"></h1>
+<div class="big" id="fs"></div>
+<p id="fm" style="text-align:center"></p>
+<div style="text-align:center"><button class="btn" onclick="start(cur)">Tekrar 🔁</button><button class="btn g" onclick="menu()">☰ Konular</button></div>
+</div>
+<div style="text-align:center;margin-top:18px"><a href="index.html" style="display:inline-block;background:#fff;color:#5f3dc4;border:2px solid #d0bfff;border-radius:99px;padding:8px 20px;font-size:14px;font-weight:700;text-decoration:none">🏠 Sınıf Seçimi</a></div>
+<footer>1982</footer>
+<script>
+const T=[
+["1.1 Fiziksel ve Kimyasal Olaylarda Enerji Değişimi",`Isı veren olaya ne denir?|Ekzotermik|İzotermik|Adyabatik|Endotermik|0
+Isı alan olaya ne denir?|Endotermik|Ekzotermik|Adyabatik|İzotermik|0
+Hangisi ekzotermik bir olaydır?|Erime|Yanma|Süblimleşme|Buharlaşma|1
+Hangisi endotermik bir olaydır?|Su buharının yoğuşması|Yanma|Buzun erimesi|Suyun donması|2
+Ekzotermik olayda ortamın sıcaklığı nasıl değişir?|Değişmez|Sıfırlanır|Artar|Azalır|2
+Endotermik olayda ortamın sıcaklığı nasıl değişir?|Azalır|Artar|Sıfırlanır|Değişmez|0
+Her fiziksel ve kimyasal olaya ne eşlik eder?|Gaz çıkışı|Renk değişimi|Isı değişimi|Çökelme|2
+Anlık soğuk paketlerin soğumasının nedeni nedir?|Fermantasyon|Ekzotermik yanma|Endotermik çözünme|Nötrleşme|2
+Suyun donması hangi tür olaydır?|İzotermik|Endotermik|Tepkime değildir|Ekzotermik|3
+Enerji değişimi hangi büyüklükle ifade edilir?|Kütle|Yoğunluk|Hacim|Entalpi değişimi (ΔH)|3`],
+["1.2 Maddelerin Enerji Kaynağı Olma Potansiyeli",`Yakıtların enerji kaynağı olma potansiyeli hangi tepkimeyle incelenir?|Süblimleşme|Yanma tepkimesi|Nötrleşme|Çökelme|1
+Yanma tepkimesi hangi tür tepkimedir?|Ekzotermik|Çökelme|Endotermik|İzotermik|0
+Hidrojen yandığında hangi ürün oluşur?|CO₂|SO₂|NO₂|Su|3
+Hidrojenin çevre açısından avantajı nedir?|Yanmaz|Yanınca sera gazı oluşturmaz|Zehirli gaz çıkarır|CO₂ çıkarır|1
+Çoğu yakıtın yanma ürünü nedir?|Yalnız O₂|CO₂ (sera gazı)|Yalnız H₂|N₂|1
+Besinlerin canlıya sağladığı enerji nasıl açığa çıkar?|Süblimleşerek|Çökelerek|Donarak|Oksijenle yükseltgenerek|3
+Yakıt deneyinde bağımsız değişken ne olabilir?|Kabın cinsi|Su miktarı|Yakıt türü|Suyun sıcaklık artışı|2
+Aynı kütleli yakıtlardan hangisi daha çok ısı verir?|Rengi koyu olan|Hepsi aynı|Isı değeri yüksek olan|Isı değeri düşük olan|2
+Deneyde ölçülen (bağımlı) değişken ne olabilir?|Kabın cinsi|Su miktarı|Suyun sıcaklık artışı|Yakıt türü|2
+Hangisi kontrol değişkenidir?|Yakıt türü|Isı değeri|Sıcaklık artışı|Su miktarı|3`],
+["1.3 Bağ Enerjileri ve Tepkime Entalpisi",`Bağ enerjisi nedir?|Elektron sayısı|Bağ oluşurken ısınma|1 mol bağı kırmak için gereken enerji|Atom kütlesi|2
+Bağ kırılırken enerji nasıl değişir?|Değişmez|Enerji alınır|Enerji açığa çıkar|Sıfır olur|1
+Bağ oluşurken enerji nasıl değişir?|Sıfır olur|Enerji alınır|Enerji açığa çıkar|Değişmez|2
+Bağ enerjileriyle tepkime entalpisi hangi eşitlikle bulunur?|ΔH = Σ(kırılan) − Σ(oluşan)|ΔH = Σ(kırılan) + Σ(oluşan)|ΔH = Σ(oluşan) − Σ(kırılan)|ΔH = Σ(kırılan) × Σ(oluşan)|0
+Kırılan bağ enerjileri toplamı oluşan bağ enerjilerinden büyükse tepkime nasıldır?|Dengededir|Ekzotermiktir|Gerçekleşmez|Endotermiktir|3
+ΔH negatifse tepkime nasıldır?|Dengede|Gerçekleşmez|Ekzotermik|Endotermik|2
+ΔH pozitifse tepkime nasıldır?|Yavaştır|Hızlıdır|Endotermik|Ekzotermik|2
+N₂'nin oksijenle kolay tepkime vermemesinin nedeni nedir?|O₂'nin bulunmaması|N≡N bağının çok güçlü olması|N₂'nin yoğun olması|N₂'nin sıvı olması|1
+Çoklu bağların enerjisi tekli bağlara göre nasıldır?|Aynıdır|Daha yüksektir|Daha düşüktür|Sıfırdır|1
+Potansiyel enerji–tepkime koordinatı grafiğinde ΔH neyi gösterir?|Hızı|Sıcaklığı|Derişimi|Girenler ile ürünlerin enerji farkını|3`],
+["1.4 Standart Oluşum Entalpisi",`Standart oluşum entalpisi nedir?|Erime ısısı|Standart koşullarda 1 mol bileşiğin elementlerinden oluşma entalpisi|Çözünme ısısı|Yanma ısısı|1
+Elementlerin standart hâllerindeki oluşum entalpisi kaçtır?|1|100|−1|Sıfır|3
+Standart tepkime entalpisi nasıl hesaplanır?|ΣΔHf toplamı|ΣΔHf çarpımı|ΣΔHf(girenler) − ΣΔHf(ürünler)|ΣΔHf(ürünler) − ΣΔHf(girenler)|3
+Standart koşullarda sıcaklık kaç °C'dir?|100|0|25|37|2
+Standart koşullarda basınç kaç atm'dir?|10|0|100|1|3
+ΔHf°(CO₂) negatifse CO₂ oluşumu nasıldır?|Dengede|Endotermik|Gerçekleşmez|Ekzotermik|3
+Entalpi hangi birimle ifade edilir?|g|L|K|kJ|3
+Entalpi hesabında katsayılar nasıl kullanılır?|Hiç kullanılmaz|Bölünür|Toplanır|Mol sayısı olarak çarpılır|3
+Hess yasasına göre tepkime entalpisi neye bağlıdır?|Zamana|Başlangıç ve son hâle|İzlenen yola|Hıza|1
+Oluşum entalpisi verileri ne işe yarar?|Rengi bulmaya|pH bulmaya|Hızı ölçmeye|Tepkime entalpisini hesaplamaya|3`],
+["1.5 Tepkimelerin Gerçekleşme Şartları",`Tepkimenin gerçekleşmesi için hangi iki şart gerekir?|Yalnız katalizör|Yalnız yüksek basınç|Yeterli enerji ve uygun doğrultuda çarpışma|Yalnız renk|2
+Etkin çarpışma nedir?|Tepkimeyle sonuçlanan çarpışma|Sıvı çarpışma|Her çarpışma|Çarpışmayan tanecikler|0
+Aktivasyon enerjisi nedir?|Çözünme ısısı|Tepkimenin başlaması için gereken minimum enerji|Bağ enerjisi|Tepkime ısısı|1
+Aktivasyon enerjisi düşükse tepkime hızı nasıl olur?|Azalır|Değişmez|Artar|Durur|2
+Çarpışma teorisi neyi açıklar?|Yoğunluğu|Atom kütlesini|Renk değişimini|Tepkime hızını|3
+Aktifleşmiş kompleks nedir?|Çözücü|Kararlı ürün|Katalizör|Geçiş hâlindeki kararsız yapı|3
+Yeterli enerjisi olmayan çarpışma ne yapar?|Katalizör oluşturur|Ürün oluşturur|Hep tepkime verir|Tepkimeyle sonuçlanmaz|3
+Yanlış doğrultudaki çarpışma tepkime verir mi?|Hep verir|Genellikle vermez|Enerji artırır|Hızlandırır|1
+Yemeklerin bozulması ve metallerin paslanması neyle açıklanır?|Fiziksel hâl değişimiyle|Yalnız çözünmeyle|Yalnız ısınmayla|Kimyasal tepkimelerle|3
+Eşik enerjisi nedir?|Etkin çarpışma için gereken en az enerji|Bağ enerjisi|Ürünlerin enerjisi|Çözünme enerjisi|0`],
+["1.6 Ortalama Tepkime Hızı",`Tepkime hızı nedir?|Hacim değişimi|Kütle değişimi|Sıcaklık değişimi|Birim zamanda derişim değişimi|3
+Tepkime hızının birimi hangisidir?|L|g|mol/L·s|K|2
+Tepken derişimi zamanla nasıl değişir?|Artar|Önce artar|Azalır|Değişmez|2
+Ürün derişimi zamanla nasıl değişir?|Sıfırlanır|Değişmez|Artar|Azalır|2
+Tepkime hızı zamanla genellikle nasıl değişir?|Önce sıfırlanır|Artar|Azalır|Sabit kalır|2
+Ortalama hız hangi ifadeyle bulunur?|[derişim] × t|Δ[derişim] / Δt|Δt / Δ[derişim]|[derişim] + t|1
+Derişim–zaman grafiğinde eğimin mutlak değeri neyi verir?|Kütleyi|Sıcaklığı|Hızı|Basıncı|2
+2 s'de derişim 0,8 M'dan 0,4 M'a düştüyse ortalama harcanma hızı kaçtır?|0,2 M/s|0,8 M/s|0,4 M/s|0,1 M/s|0
+Tepken harcanma ve ürün oluşma hızları nasıl ilişkilendirilir?|Hep eşittir|Katsayılarla|Karesiyle|İlişkisizdir|1
+Çok hızlı gerçekleşen tepkimeye örnek hangisidir?|Yaprağın çürümesi|Demirin paslanması|Asit–baz tepkimesi|Gıdanın bozulması|2`],
+["1.7 Tepkime Hızına Etki Eden Faktörler",`Sıcaklık artınca tepkime hızı nasıl değişir?|Azalır|Sıfırlanır|Artar|Değişmez|2
+Derişim artınca tepkime hızı genellikle nasıl değişir?|Durur|Değişmez|Artar|Azalır|2
+Katı tepkenin temas yüzeyi artınca hız nasıl değişir?|Değişmez|Artar|Sıfırlanır|Azalır|1
+Katalizör ne yapar?|Tepkimeyi durdurur|Aktivasyon enerjisini düşürerek hızı artırır|Aktivasyon enerjisini artırır|Ürünü bozar|1
+Katalizör tepkimede harcanır mı?|Harcanmaz|Harcanır|Gaz olur|Ürün olur|0
+Toz şeker kesme şekerden neden daha hızlı yanar?|Renkli olduğu için|Temas yüzeyi büyük olduğu için|Soğuk olduğu için|Daha az olduğu için|1
+Sebze ve meyveler neden buzdolabında saklanır?|Hızlansın diye|Renkleri bozulmasın diye|Sıcaklık düşünce bozulma hızı azalır|Kokmasın diye|2
+Sıcaklık artışı hızı neden artırır?|Aktivasyon enerjisinin artması|Katalizör oluşması|Etkin çarpışma sayısını artırdığı için|Taneciklerin yavaşlaması|2
+Gaz tepkenlerde basıncın artırılması hızı nasıl etkiler?|Etkilemez|Artırır|Azaltır|Durdurur|1
+Tepken cinsi hızı etkiler mi?|Hayır|Yalnız sıvılarda|Evet|Yalnız gazlarda|2`],
+["1.8 Hız Denklemi",`Hız denklemi neyi gösterir?|Basıncı|Sıcaklığı|Kütle korunumunu|Hızın tepken derişimlerine bağlılığını|3
+Hız denklemindeki k nedir?|Atom kütlesi|Denge sabiti|Hız sabiti|Boltzmann sabiti|2
+Hız denklemi hangi verilerle belirlenir?|Ezberle|Deneysel başlangıç hızı verileriyle|Renkle|Tahminle|1
+Tepkime derecesi nasıl bulunur?|Hız denklemindeki üslerin toplamıyla|Kütleyle|Katsayıların toplamıyla|Mol sayısıyla|0
+r = k[A]²[B] ise toplam derece kaçtır?|3|2|1|4|0
+r = k[A] ise A'nın derişimi iki katına çıkınca hız ne olur?|2 katına çıkar|Yarıya iner|4 katına çıkar|Değişmez|0
+r = k[A]² ise A'nın derişimi iki katına çıkınca hız ne olur?|4 katına çıkar|Değişmez|2 katına çıkar|Yarıya iner|0
+Sıfırıncı dereceden tepkimede hız derişime bağlı mıdır?|Ters orantılıdır|Karesiyle orantılıdır|Doğru orantılıdır|Bağlı değildir|3
+Tek basamaklı tepkimede derece nasıl bulunur?|Tepken katsayılarından|Hacimden|Sıcaklıktan|Renkten|0
+Hız sabiti k neye bağlıdır?|Hacme|Derişime|Sıcaklığa|Zamana|2`]
+].map(([n,s])=>({n,q:s.split("\n").map(l=>{const a=l.split("|");return{q:a[0],o:a.slice(1,5),c:+a[5]}})}));
+const col=["#ffe3e3","#fff3bf","#d3f9d8","#d0ebff","#f3d9fa","#ffe8cc","#c5f6fa","#e5dbff","#ffdeeb","#d8f5a2","#fff0f6","#e6fcf5","#e6fcf5","#fff4e6","#f3d9fa","#c5f6fa"];
+const SK=location.pathname.split("/").pop();let best={};try{best=JSON.parse(localStorage.getItem("best:"+SK)||"{}")}catch(e){}let cur,i,s,k,locked;
+const $=id=>document.getElementById(id);
+const IC=["🔥", "⛽", "🔗", "📊", "💥", "⏱️", "🌡️", "🧮"];var G={"flask": "<path d=\"M-8-26H8M-6-26V-6L-24 22Q-27 28-20 28H20Q27 28 24 22L6-6V-26\" stroke=\"#12b886\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-16 12H16L22 22Q24 26 19 26H-19Q-24 26-22 22Z\" fill=\"#ffd43b\"/>", "atom": "<circle r=\"6\" fill=\"#ff6b6b\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#339af0\" stroke-width=\"3\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#845ef7\" stroke-width=\"3\" transform=\"rotate(60)\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#51cf66\" stroke-width=\"3\" transform=\"rotate(120)\"/>", "beaker": "<path d=\"M-18-24V20Q-18 26-12 26H12Q18 26 18 20V-24\" stroke=\"#339af0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-17 0H17V20Q17 25 12 25H-12Q-17 25-17 20Z\" fill=\"#74c0fc\"/>", "mol": "<circle cx=\"-14\" cy=\"8\" r=\"11\" fill=\"#ff8787\"/><circle cx=\"14\" cy=\"8\" r=\"11\" fill=\"#74c0fc\"/><circle cy=\"-16\" r=\"9\" fill=\"#ffd43b\"/><path d=\"M-9-2L-4-9M9-2L4-9\" stroke=\"#2b2d42\" stroke-width=\"3\"/>", "elem": "<rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffe8cc\" stroke=\"#ff922b\" stroke-width=\"4\"/><text x=\"0\" y=\"9\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#e8590c\" font-family=\"sans-serif\">Fe</text>"};
+function hero(){var mn=document.getElementById("menu");if(document.getElementById("hero"))return;var L={"kimya11_tema1":["flask","atom","mol","beaker"]}[SK.replace(".html","")]||["cell","dna","leaf","sun"];var d=document.createElement("div");d.id="hero";d.innerHTML='<svg viewBox="0 0 600 110" style="width:100%;height:auto;display:block;border-radius:20px;margin-bottom:12px"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#d0ebff"/></linearGradient></defs><rect width="600" height="110" fill="url(#hg)"/><circle cx="40" cy="20" r="8" fill="#ffd43b"/><circle cx="560" cy="90" r="10" fill="#b2f2bb"/><circle cx="300" cy="14" r="6" fill="#ffc9c9"/>'+L.map(function(n,i){return '<g transform="translate('+(95+i*140)+' 55)">'+G[n]+'</g>'}).join("")+'</svg>';mn.insertBefore(d,mn.firstChild)}
+function tot(){var a=0,m=0;T.forEach(function(t,n){m+=t.q.length;a+=best[n]||0});var e=document.getElementById("tot");if(!e){e=document.createElement("div");e.id="tot";e.style.cssText="margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff3bf;font-weight:700";var mn=document.getElementById("menu");mn.insertBefore(e,mn.children[2]||null)}e.textContent="🏆 Toplam Puan: "+a+" / "+m}
+function show(x){if(x==="menu"){tot();hero()}["menu","game","end"].forEach(n=>$(n).classList.toggle("hide",n!==x))}
+function menu(){const g=$("grid");g.innerHTML="";
+T.forEach((t,n)=>{const b=document.createElement("button");b.className="t";b.style.background=col[n];
+const a=document.createElement("span");a.textContent=(IC[n]||"📘")+" "+t.n;const m=document.createElement("small");m.textContent=best[n]!=null?"⭐ "+best[n]+"/"+t.q.length:t.q.length+" soru";
+b.append(a,m);b.onclick=()=>start(n);g.appendChild(b)});show("menu")}
+function start(n){cur=n;i=0;s=0;k=0;$("ttl").textContent=(IC[n]||"")+" "+T[n].n.split(" ")[0];show("game");load()}
+function load(){const d=T[cur].q[i];locked=false;
+$("no").textContent=(i+1)+"/"+T[cur].q.length;$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("pb").style.width=(i/T[cur].q.length*100)+"%";$("q").textContent=d.q;$("msg").textContent="";$("nx").classList.add("hide");$("ops").innerHTML="";
+d.o.forEach((t,n)=>{const b=document.createElement("button");b.className="opt o"+n;
+b.innerHTML="<b>"+"ABCD"[n]+"</b><span></span>";b.lastChild.textContent=t;b.onclick=()=>pick(n);$("ops").appendChild(b)})}
+function pick(n){if(locked)return;locked=true;
+const d=T[cur].q[i],bs=$("ops").children;[...bs].forEach(b=>b.disabled=true);bs[d.c].classList.add("ok");
+if(n===d.c){k++;s++;$("msg").textContent="✅ Doğru!"}else{k=0;bs[n].classList.add("no");$("msg").textContent="❌ Doğru cevap: "+"ABCD"[d.c]}
+$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("nx").textContent=i===T[cur].q.length-1?"Sonucu Gör 🏁":"Sonraki ➜";$("nx").classList.remove("hide")}
+function next(){i++;if(i>=T[cur].q.length){if(best[cur]==null||s>best[cur])best[cur]=s;try{localStorage.setItem("best:"+SK,JSON.stringify(best))}catch(e){}
+$("et").textContent=T[cur].n;$("fs").textContent="⭐ "+s+" / "+T[cur].q.length;
+$("fm").textContent=s===T[cur].q.length?"Tam puan! Mükemmel! 🏆":s>=T[cur].q.length*.7?"Çok iyi! 👏":s>=T[cur].q.length*.4?"Fena değil, tekrar dene 💪":"Konuyu tekrar edip yeniden dene 📖";show("end")}else load()}
+menu();
+</script>
+</body></html>

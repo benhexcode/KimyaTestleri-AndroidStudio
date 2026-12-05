@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kimya 11. Sınıf - Tema 2: Çeşitlilik Testleri</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#e6fcf5,#e7f5ff 50%,#fff9db);color:#2b2d42;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(60,100,180,.15);padding:22px;width:100%;max-width:680px;margin-top:8px}
+h1{margin:0 0 6px;font-size:26px;background:linear-gradient(90deg,#339af0,#845ef7,#ff6b6b,#ffa94d,#51cf66);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{line-height:1.5;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.t{border:0;border-radius:16px;padding:14px;text-align:left;font-size:15px;font-weight:600;cursor:pointer;color:#2b2d42;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.t small{font-weight:700;background:#fff;border-radius:99px;padding:3px 9px;flex:none}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px;gap:6px}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b6b,#ffd43b,#51cf66,#339af0);transition:width .3s}
+.q{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:16px;cursor:pointer;color:#2b2d42}
+.opt b{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.o0{background:#ffe3e3}.o1{background:#fff3bf}.o2{background:#d3f9d8}.o3{background:#d0ebff}
+.opt.ok{background:#51cf66;color:#fff;border-color:#2f9e44}
+.opt.no{background:#ff6b6b;color:#fff;border-color:#c92a2a}
+.btn{background:linear-gradient(90deg,#339af0,#845ef7);color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.g{background:#adb5bd}
+.msg{min-height:24px;font-weight:700;margin:4px 0}
+.big{font-size:52px;font-weight:800;text-align:center;margin:8px 0}
+footer{margin-top:auto;padding-top:24px;font-size:11px;color:#8b8fa8;text-align:center;width:100%}
+.hide{display:none}
+</style></head>
+<body>
+<div class="card" id="menu">
+<h1>⚗️ 11. Sınıf Kimya</h1>
+<p><b>2. TEMA: ÇEŞİTLİLİK</b> — Bir konu seç, 10 soruluk testi çöz!</p>
+<div class="grid" id="grid"></div>
+</div>
+<div class="card hide" id="game">
+<div class="top"><span id="ttl"></span><span id="no"></span><span id="sc"></span><span id="st"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p class="q" id="q"></p>
+<div id="ops"></div>
+<div class="msg" id="msg"></div>
+<button class="btn hide" id="nx" onclick="next()">Sonraki ➜</button>
+<button class="btn g" onclick="menu()">☰ Konular</button>
+</div>
+<div class="card hide" id="end">
+<h1 id="et"></h1>
+<div class="big" id="fs"></div>
+<p id="fm" style="text-align:center"></p>
+<div style="text-align:center"><button class="btn" onclick="start(cur)">Tekrar 🔁</button><button class="btn g" onclick="menu()">☰ Konular</button></div>
+</div>
+<div style="text-align:center;margin-top:18px"><a href="index.html" style="display:inline-block;background:#fff;color:#5f3dc4;border:2px solid #d0bfff;border-radius:99px;padding:8px 20px;font-size:14px;font-weight:700;text-decoration:none">🏠 Sınıf Seçimi</a></div>
+<footer>1982</footer>
+<script>
+const T=[
+["2.1 Tersinir Tepkimeler",`Hem ileri hem geri yönde gerçekleşebilen tepkimeye ne denir?|Tek yönlü tepkime|Tersinir tepkime|Çökelme|Yanma|1
+Tersinir tepkime hangi okla gösterilir?|↑|⇌|→|↓|1
+Tersinir tepkimede gözlemlenebilir bir nitelik hangisi olabilir?|Atom kütlesi|Çekirdek yükü|Elektron sayısı|Renk değişimi|3
+Tersinir tepkime kapalı kapta ne yapar?|Hep tek yönlü ilerler|Her iki yönde ilerler|Durur|Çözünür|1
+Hangisi tersinir bir sistemdir?|Sütün ekşimesi|N₂O₄ ⇌ 2NO₂|Kâğıdın yanması|Odunun yanması|1
+Çayın limonla açılıp karbonatla koyulaşması neyi gösterir?|Tersinir renk değişimini|Çökelmeyi|Yanmayı|Süblimleşmeyi|0
+Tersinir tepkimede girenler tamamen biter mi?|Genellikle bitmez|Her zaman biter|Hep biter|Gaz olur|0
+Tek yönlü tepkimeye örnek hangisidir?|Su ⇌ buhar|Buz ⇌ su|N₂O₄ ⇌ 2NO₂|Kâğıdın yanması|3
+Tepkimenin tersinir olduğu nasıl anlaşılır?|Hem ileri hem geri yönde ürün oluşumuyla|Yalnız renkten|Yalnız kokudan|Yalnız ısıdan|0
+İleri ve geri tepkimeler aynı anda gerçekleşebilir mi?|Yalnız ısınınca|Yalnız soğukta|Hayır|Evet|3`],
+["2.2 Tepkimelerde Denge Süreci",`Kimyasal denge neyi ifade eder?|Girenlerin bitmesini|Tepkimenin durmasını|Derişimlerin eşit olmasını|İleri ve geri hızların eşit olmasını|3
+Dengede derişimler nasıl davranır?|Sürekli azalır|Sürekli artar|Sabit kalır|Sıfırlanır|2
+Denge dinamik midir?|Yalnız katılarda|Evet, tepkimeler sürer|Yalnız gazlarda|Hayır, her şey durur|1
+Dengede ileri ve geri hız ilişkisi nedir?|Eşittir|Sıfırdır|İleri büyüktür|Geri büyüktür|0
+Hız–zaman grafiğinde denge nasıl görünür?|Eğrilerin sıfıra inmesi|Hiç gösterilmez|İleri ve geri hız eğrilerinin birleşip yatay gitmesi|Eğrilerin ayrılması|2
+Denge kurulduktan sonra makroskobik özellikler nasıl olur?|Yok olur|Artar|Sürekli değişir|Değişmez|3
+Fiziksel denge örneği hangisidir?|Kâğıdın yanması|Odunun yanması|Demirin paslanması|Kapalı kapta su ⇌ su buharı|3
+Kimyasal denge örneği hangisidir?|Buz ⇌ su|Şekerin çözünmesi|Su ⇌ buhar|N₂ + 3H₂ ⇌ 2NH₃|3
+Denge durumunda sistem nasıl görünür?|Dışarıdan durgun ama dinamik|Tamamen durur|Patlar|Donar|0
+Denge hangi tür kapta kurulur?|Yalnız vakumda|Açık kapta|Yalnız sıvıda|Kapalı kapta|3`],
+["2.3 Denge Sabiti İfadesi",`Denge sabiti ifadesi nasıl yazılır?|Kütleye göre|Girenler / ürünler|Toplam derişim|Ürünlerin derişim çarpımı / girenlerin derişim çarpımı (katsayı üsleriyle)|3
+2NO₂ ⇌ N₂O₄ için Kc ifadesi hangisidir?|[NO₂] / [N₂O₄]|[N₂O₄] × [NO₂]|[N₂O₄] / [NO₂]²|[NO₂]² / [N₂O₄]|2
+Kc ifadesine saf katılar ve saf sıvılar yazılır mı?|Yazılır|Yalnız sıvılar yazılır|Yazılmaz|Yalnız katılar yazılır|2
+CaCO₃(k) ⇌ CaO(k) + CO₂(g) için Kc ifadesi nedir?|[CO₂]|[CaO]|[CaCO₃] / [CO₂]|[CaO][CO₂] / [CaCO₃]|0
+Kc değeri sıcaklığa bağlı mıdır?|Evet|Yalnız katalizörle|Yalnız hacimle|Hayır|0
+Kc büyükse dengede ne baskındır?|Girenler|Sıcaklık|Ürünler|Katalizör|2
+Kc çok küçükse dengede ne baskındır?|Çözücü|Girenler|Ürünler|Katalizör|1
+Tepkime tersine çevrilirse Kc nasıl olur?|Kc²|1/Kc|Kc|−Kc|1
+Homojen denge nedir?|Sıvı dengesi|Katalizörlü denge|Farklı fazlı denge|Tüm maddelerin aynı fazda olduğu denge|3
+Heterojen denge nedir?|Hepsinin gaz olduğu denge|Hepsinin sıvı olduğu denge|Maddelerin farklı fazlarda olduğu denge|Katalizörsüz denge|2`],
+["2.4 Tepkime Oranı (Q) ve Denge Yönü",`Tepkime oranı (Q) nedir?|Hız sabiti|Çözünürlük çarpımı|Herhangi bir andaki ürün/tepken derişim oranı|Denge sabiti|2
+Q < K ise tepkime hangi yöne ilerler?|Geri yöne|Dengededir|İleri yöne|Durur|2
+Q > K ise tepkime hangi yöne ilerler?|İleri yöne|Durur|Geri yöne|Dengededir|2
+Q = K ise sistem nasıldır?|Dengededir|Yok olur|Geri yönde ilerler|İleri yönde ilerler|0
+Q ifadesi K ifadesine göre nasıl yazılır?|Farklı katsayıyla|Ters çevrilerek|Aynı biçimde|Toplam şeklinde|2
+K = 10 ve Q = 2 ise tepkime nasıl ilerler?|Dengededir|Geri yönde|İleri yönde|Durur|2
+K = 4 ve Q = 8 ise tepkime nasıl ilerler?|Dengededir|Geri yönde|Durur|İleri yönde|1
+Q hesaplanırken hangi derişimler kullanılır?|Başlangıç sıcaklığı|Denge derişimleri|Atom kütleleri|Anlık derişimler|3
+Dengeye ulaşılıp ulaşılmadığı hangi karşılaştırmayla anlaşılır?|Q ile K|K ile P|Q ile T|Q ile V|0
+Denge derişimleri verildiğinde Q ile K ilişkisi nedir?|Q = 0|Q > K|Q = K|Q < K|2`],
+["2.5 Dengeyi Etkileyen Faktörler (Le Chatelier)",`Le Chatelier ilkesi neyi söyler?|Denge hiç bozulmaz|Denge sonsuz kayar|Dengeye yapılan etkiyi azaltacak yönde kayma olur|Katalizör dengeyi bozar|2
+Ürün derişimi artırılırsa denge nasıl kayar?|Girenler yönüne|Durur|Ürünler yönüne|Kaymaz|0
+Tepken derişimi artırılırsa denge nasıl kayar?|Durur|Kaymaz|Ürünler yönüne|Girenler yönüne|2
+Sıcaklık artırılırsa denge hangi yöne kayar?|Endotermik yöne|Ekzotermik yöne|Kaymaz|Durur|0
+Basınç artırılırsa (hacim küçülürse) denge nasıl kayar?|Katalizöre doğru|Gaz mol sayısı az olan tarafa|Kaymaz|Gaz mol sayısı çok olan tarafa|1
+Katalizör denge sabitini değiştirir mi?|Azaltır|Değiştirmez|Artırır|Sıfırlar|1
+Katalizör dengeye neyi sağlar?|Kc'yi artırır|Dengeyi kaydırır|Ürün miktarını artırır|Dengeye daha hızlı ulaştırır|3
+Hacim büyütülürse (gaz dengesinde) denge nasıl kayar?|Kaymaz|Durur|Gaz mol sayısı çok olan tarafa|Gaz mol sayısı az olan tarafa|2
+Haber–Bosch yönteminde (N₂ + 3H₂ ⇌ 2NH₃) yüksek basınç neden uygundur?|Gaz mol sayısı az olan NH₃ tarafına kaydırır|Katalizörü yok eder|NH₃'ü parçalar|Hızı durdurur|0
+Gaz mol sayısı değişmeyen dengede basıncın etkisi nedir?|Dengeyi kaydırmaz|Çok kaydırır|Yok eder|Durdurur|0`],
+["2.6 Suyun Otoiyonizasyonu",`Saf suyun kendiliğinden iyonlaşmasına ne denir?|Otoiyonizasyon|Çökelme|Elektroliz|Nötralleşme|0
+Saf suyun otoiyonizasyon denklemi hangisidir?|2H₂O ⇌ H₃O⁺ + OH⁻|H₂O + CO₂ → H₂CO₃|H₂O → H₂ + O₂|H₂O → H + OH|0
+25 °C'de Ksu değeri kaçtır?|1 × 10⁻⁷|1 × 10⁷|1 × 10⁻¹⁴|1 × 10¹⁴|2
+25 °C'de saf suyun pH değeri kaçtır?|0|7|14|1|1
+pH tanımı hangisidir?|−log[H₃O⁺]|log[OH⁻]|[H₃O⁺]·[OH⁻]|1/[OH⁻]|0
+pOH tanımı hangisidir?|−log[OH⁻]|log Ksu|−log[H₃O⁺]|[OH⁻]|0
+25 °C'de pH + pOH toplamı kaçtır?|7|14|1|0|1
+25 °C'de saf suda [H₃O⁺] kaç M'dır?|1 × 10⁷|1 × 10⁻¹⁴|1|1 × 10⁻⁷|3
+Saf suda [H₃O⁺] ile [OH⁻] ilişkisi nedir?|OH⁻ fazladır|Eşittir|Biri sıfırdır|H₃O⁺ fazladır|1
+Ksu sıcaklık arttıkça nasıl değişir?|Azalır|Artar|Sıfırlanır|Değişmez|1`],
+["2.7 Asit ve Baz Teorileri",`Arrhenius'a göre asit nedir?|Elektron alan madde|Proton alan madde|Suda OH⁻ veren madde|Suda H⁺ (H₃O⁺) veren madde|3
+Arrhenius'a göre baz nedir?|Proton veren madde|Elektron veren madde|Suda OH⁻ veren madde|Suda H⁺ veren madde|2
+Brønsted–Lowry'ye göre asit nedir?|Proton alan|OH⁻ veren|Elektron veren|Proton (H⁺) veren|3
+Brønsted–Lowry'ye göre baz nedir?|Proton veren|Proton (H⁺) alan|H₃O⁺ veren|Elektron veren|1
+Eşlenik asit–baz çifti arasındaki fark nedir?|Bir elektron|İki proton|Bir proton|Bir nötron|2
+NH₃'ün eşlenik asidi hangisidir?|NH₃⁺|NH₂⁻|OH⁻|NH₄⁺|3
+HCl'nin eşlenik bazı hangisidir?|OH⁻|H₂Cl⁺|Cl⁻|HClO|2
+Hangi teori suda olmayan asit–baz tepkimelerini de kapsar?|Dalton|Arrhenius|Brønsted–Lowry|Bohr|2
+Monofonksiyonel asit ne demektir?|Baz olan|Hiç proton vermeyen|İki proton verebilen|Bir proton verebilen|3
+Ametal oksitlerin sulu çözeltisi genellikle nasıldır?|Asidik|Tuzludur|Nötr|Bazik|0`],
+["2.8 Asit ve Baz Kuvveti",`Kuvvetli asit suda nasıl iyonlaşır?|Yalnız ısıtınca iyonlaşır|Çok az iyonlaşır|Tamamen iyonlaşır|Hiç iyonlaşmaz|2
+Zayıf asit suda nasıl iyonlaşır?|Tamamen iyonlaşır|Gaz olur|Hiç iyonlaşmaz|Kısmen iyonlaşır|3
+Kuvvetli asit örneği hangisidir?|CH₃COOH|HF|H₂CO₃|HCl|3
+Zayıf asit örneği hangisidir?|CH₃COOH|HClO₄|HNO₃|HBr|0
+Kuvvetli baz örneği hangisidir?|NH₃|CH₃NH₂|Al(OH)₃|NaOH|3
+Zayıf baz örneği hangisidir?|NaOH|NH₃|Ba(OH)₂|KOH|1
+İyonlaşma yüzdesi arttıkça asit kuvveti nasıl değişir?|Sıfırlanır|Değişmez|Azalır|Artar|3
+Ka büyükse asit nasıldır?|Daha zayıftır|Daha kuvvetlidir|Bazdır|Nötrdür|1
+Aynı derişimde iletkenliği daha yüksek olan asit nasıldır?|Daha zayıf|Nötr|Bazik|Daha kuvvetli|3
+Asit kuvveti ile asit derişimi aynı şey midir?|Her zaman|Evet|Hayır|Bazen|2`],
+["2.9 Asit ve Baz Çözeltilerinde pH Hesaplamaları",`0,01 M HCl çözeltisinin pH'ı kaçtır?|12|7|1|2|3
+0,1 M NaOH çözeltisinin pH'ı kaçtır?|1|14|13|7|2
+Kuvvetli monoprotik asitte [H₃O⁺] nasıl bulunur?|Asit derişimine eşittir|Ka değerine eşittir|Sıfırdır|Kb'ye eşittir|0
+Aynı derişimde zayıf asidin pH'ı kuvvetli asidinkine göre nasıldır?|Daha yüksektir|Aynıdır|Daha düşüktür|Sıfırdır|0
+Zayıf asit için [H₃O⁺] yaklaşık hangi ifadeyle bulunur?|Ka / Ca|Ca|√(Ka · Ca)|Ka + Ca|2
+pH = 3 olan çözeltide [H₃O⁺] kaç M'dır?|1 × 10³|1 × 10⁻¹¹|1 × 10⁻³|3|2
+pH = 11 olan çözelti nasıldır?|Bazik|Asidik|Tuz çözeltisi|Nötr|0
+pH = 2 ile pH = 4 çözeltilerinden hangisi daha asidiktir?|Bilinemez|Eşittir|pH = 4|pH = 2|3
+Zayıf bazda [OH⁻] yaklaşık hangi ifadeyle bulunur?|√(Kb · Cb)|Kb / Cb|Kb + Cb|Cb|0
+Zayıf asit hesabında ihmal yapabilmek için hangi oran sağlanmalıdır?|Ca = Ka|Ca/Ka > 100|Ca/Ka < 1|Ca/Ka = 0|1`],
+["2.10 Nötralleşme Tepkimeleri",`Kuvvetli asit ile kuvvetli bazın tepkimesine ne denir?|Yanma|Nötralleşme|Çökelme|Süblimleşme|1
+Nötralleşme ürünleri nelerdir?|Asit ve baz|Gaz ve ısı|Metal ve gaz|Tuz ve su|3
+Nötralleşmeyi gözlemlemek için hangi ölçütler kullanılabilir?|İletkenlik, pH değişimi, indikatör rengi|Yalnız kütle|Koku ve ses|Yalnız hacim|0
+Kuvvetli asit–baz nötralleşmesi tamamlandığında pH kaçtır?|7|0|14|1|0
+HCl + NaOH tepkimesinde oluşan tuz hangisidir?|NaCl₂|NaCl|NaOH|HCl|1
+Eşdeğerlik noktasında ne olur?|Yalnız asit kalır|Asit biter, baz artar|Tepkime durur|Asit ve baz mol sayıları eşit olur|3
+Nötralleşmede H₃O⁺ ve OH⁻ birleşerek ne oluşturur?|Su|Gaz|Tuz|Katı|0
+Nötralleşme tepkimesi genellikle nasıl bir tepkimedir?|Çok yavaş|Ekzotermik|Endotermik|Dengesiz|1
+Nötralleşme ilerledikçe iletkenlik nasıl değişir?|İyon derişimi azalınca düşer|Hep sabit kalır|Hep artar|Sıfırlanır|0
+Nötralleşmenin matematiksel ilişkisi hangisidir?|n(H⁺) < n(OH⁻)|n(H⁺) = n(OH⁻)|n(H⁺) = 0|n(H⁺) > n(OH⁻)|1`],
+["2.11 Titrasyon",`Titrasyon nedir?|Katı eritme|Gaz toplama|Çözeltiyi ısıtma|Derişimi bilinen çözeltiyle bilinmeyenin derişimini bulma yöntemi|3
+Titrasyonda derişimi bilinen çözeltiye ne denir?|İndikatör|Ayarlı (standart) çözelti|Çözücü|Tuz|1
+Titrasyon hangi araçla yapılır?|Mikroskop|Termometre|Barometre|Büret|3
+İndikatör titrasyonda ne işe yarar?|Hızı artırır|Tuz yapar|Dönüm noktasını gösterir|Asit yapar|2
+Kuvvetli asit–kuvvetli baz titrasyonunda eşdeğerlik noktasında pH kaçtır?|7|0|14|1|0
+M₁V₁ = M₂V₂ eşitliği neyi verir (tek protonlu asit, tek hidroksitli baz)?|Basıncı|Nötralleşme noktasında derişim ilişkisini|Sıcaklığı|Hızı|1
+0,1 M 20 mL HCl'yi nötralleştirmek için 0,1 M NaOH'den kaç mL gerekir?|20|40|5|10|0
+Titrasyonda bilinmeyen çözelti genellikle nerede bulunur?|Termometrede|Erlende|Mikroskopta|Barometrede|1
+Fenolftalein bazik ortamda hangi rengi verir?|Renksiz|Pembe|Sarı|Yeşil|1
+Titrasyonun amacı nedir?|Kütle bulmak|Bilinmeyen derişimi hesaplamak|Rengi değiştirmek|Hızı ölçmek|1`],
+["2.12 Asidik ve Bazik Ürünlerin Seçimi",`Mide ekşimesine karşı kullanılan antiasit ürünler genellikle nasıl maddelerdir?|Bazik|Asidik|Nötr|Yağlı|0
+Diş çürümesi hangi ortamda hızlanır?|Asidik|Bazik|Tuzlu|Nötr|0
+Ağız içi pH'ı düşerse diş minesi için ne olur?|Çözünmez|Güçlenir|Etkilenmez|Aşınma riski artar|3
+Cilt pH'ı yaklaşık kaçtır?|7–9|10–12|1–2|4,5–5,5|3
+Mide özsuyunun pH'ı yaklaşık kaçtır?|1–2|10|7|14|0
+Aşırı bazik cilt ürünlerinin etkisi ne olabilir?|Her zaman iyidir|Cildi güçlendirir|Cildi tahriş edebilir|Etkisizdir|2
+Ürün seçerken hangisi önemlidir?|İçerik ve pH değeri|Yalnız fiyat|Yalnız marka|Yalnız ambalaj rengi|0
+Asitli içecekler dişleri nasıl etkiler?|Beyazlatır|Etkilemez|Mineyi aşındırabilir|Güçlendirir|2
+Mide koruyucu ilaçlar ne yapar?|Tuz üretir|Mide asidini azaltır|Sıvı yok eder|Asidi artırır|1
+Gece boyunca diş macunu seçimi neden önemlidir?|Ağız içi pH dengesi için|Ses için|Renk için|Koku için|0`],
+["2.13 Suda Az Çözünen Tuzlar ve Çözünürlük Çarpımı",`Suda az çözünen tuzun çözünme dengesi hangi sabitle ifade edilir?|Ka|Çözünürlük çarpımı (Kçç)|Ksu|Hız sabiti|1
+AgCl için Kçç ifadesi hangisidir?|[Ag⁺] / [Cl⁻]|[Ag⁺] + [Cl⁻]|[Ag⁺][Cl⁻]|[AgCl]|2
+CaF₂ için Kçç ifadesi hangisidir?|[Ca²⁺]²[F⁻]|[Ca²⁺][F⁻]²|[CaF₂]|[Ca²⁺][F⁻]|1
+Molar çözünürlük nedir?|Kütle|Sıcaklık|1 L doymuş çözeltide çözünen mol sayısı|Hacim|2
+Benzer tipte tuzlarda Kçç büyüdükçe çözünürlük nasıl değişir?|Sıfırlanır|Azalır|Değişmez|Artar|3
+AgCl için molar çözünürlük s ise Kçç kaçtır?|s²|2s|s³|s|0
+CaF₂ için molar çözünürlük s ise Kçç kaçtır?|s²|s³|4s³|2s²|2
+Kçç değeri sıcaklığa bağlı mıdır?|Evet|Hayır|Yalnız hacme|Yalnız basınca|0
+Suda az çözünen tuz çözünürken denge nerede kurulur?|Katı ile çözeltideki iyonlar arasında|Tuz ile yağ arasında|Gaz ile sıvı arasında|Asit ile baz arasında|0
+Diş minesi hangi tür bileşenle ilgilidir?|NH₄Cl ile|NaCl ile|Az çözünen kalsiyum tuzlarıyla|KNO₃ ile|2`],
+["2.14 Çözünürlüğe Etki Eden Faktörler (Tuzlar)",`Ortak iyon eklenirse az çözünen tuzun çözünürlüğü nasıl değişir?|Azalır|Değişmez|Artar|Sıfır olur|0
+AgCl çözeltisine NaCl eklenirse AgCl'nin çözünürlüğü ne olur?|Azalır|Artar|Değişmez|Yok olur|0
+Ortak iyon etkisi hangi ilkeyle açıklanır?|Avogadro|Boyle|Dalton|Le Chatelier|3
+Endotermik çözünmede sıcaklık artınca çözünürlük nasıl değişir?|Azalır|Artar|Sıfırlanır|Değişmez|1
+Ekzotermik çözünmede sıcaklık artınca çözünürlük nasıl değişir?|Azalır|Sıfırlanır|Artar|Değişmez|0
+Sıcaklık değişince Kçç değeri nasıl etkilenir?|Değişmez|Değişir|Hep sonsuz olur|Hep sıfırlanır|1
+Ortak iyon eklenmesi Kçç değerini değiştirir mi?|Azaltır|Artırır|Sıfırlar|Değiştirmez|3
+Ortak iyon etkisinde çözünme dengesi nasıl kayar?|Durur|Çözünme yönüne|Katı oluşumu yönüne|Kaymaz|2
+Tuzların çözünürlüğünü etkileyen iki temel faktör hangisidir?|Sıcaklık ve ortak iyon|Kütle ve hacim|Renk ve koku|Ses ve ışık|0
+Okyanus asitlenmesi kabuklu canlıların CaCO₃ kabuklarını nasıl etkiler?|Çözünmelerini kolaylaştırır|Güçlendirir|Büyütür|Etkilemez|0`]
+].map(([n,s])=>({n,q:s.split("\n").map(l=>{const a=l.split("|");return{q:a[0],o:a.slice(1,5),c:+a[5]}})}));
+const col=["#ffe3e3","#fff3bf","#d3f9d8","#d0ebff","#f3d9fa","#ffe8cc","#c5f6fa","#e5dbff","#ffdeeb","#d8f5a2","#fff0f6","#e6fcf5","#e6fcf5","#fff4e6","#f3d9fa","#c5f6fa"];
+const SK=location.pathname.split("/").pop();let best={};try{best=JSON.parse(localStorage.getItem("best:"+SK)||"{}")}catch(e){}let cur,i,s,k,locked;
+const $=id=>document.getElementById(id);
+const IC=["🔁", "⚖️", "🧾", "❓", "🎚️", "💧", "🧪", "💪", "🔢", "🧂", "⚗️", "🦷", "🧊", "➕"];var G={"flask": "<path d=\"M-8-26H8M-6-26V-6L-24 22Q-27 28-20 28H20Q27 28 24 22L6-6V-26\" stroke=\"#12b886\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-16 12H16L22 22Q24 26 19 26H-19Q-24 26-22 22Z\" fill=\"#ffd43b\"/>", "atom": "<circle r=\"6\" fill=\"#ff6b6b\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#339af0\" stroke-width=\"3\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#845ef7\" stroke-width=\"3\" transform=\"rotate(60)\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#51cf66\" stroke-width=\"3\" transform=\"rotate(120)\"/>", "beaker": "<path d=\"M-18-24V20Q-18 26-12 26H12Q18 26 18 20V-24\" stroke=\"#339af0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-17 0H17V20Q17 25 12 25H-12Q-17 25-17 20Z\" fill=\"#74c0fc\"/>", "mol": "<circle cx=\"-14\" cy=\"8\" r=\"11\" fill=\"#ff8787\"/><circle cx=\"14\" cy=\"8\" r=\"11\" fill=\"#74c0fc\"/><circle cy=\"-16\" r=\"9\" fill=\"#ffd43b\"/><path d=\"M-9-2L-4-9M9-2L4-9\" stroke=\"#2b2d42\" stroke-width=\"3\"/>", "elem": "<rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffe8cc\" stroke=\"#ff922b\" stroke-width=\"4\"/><text x=\"0\" y=\"9\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#e8590c\" font-family=\"sans-serif\">Fe</text>"};
+function hero(){var mn=document.getElementById("menu");if(document.getElementById("hero"))return;var L={"kimya11_tema2":["flask","atom","mol","beaker"]}[SK.replace(".html","")]||["cell","dna","leaf","sun"];var d=document.createElement("div");d.id="hero";d.innerHTML='<svg viewBox="0 0 600 110" style="width:100%;height:auto;display:block;border-radius:20px;margin-bottom:12px"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#d0ebff"/></linearGradient></defs><rect width="600" height="110" fill="url(#hg)"/><circle cx="40" cy="20" r="8" fill="#ffd43b"/><circle cx="560" cy="90" r="10" fill="#b2f2bb"/><circle cx="300" cy="14" r="6" fill="#ffc9c9"/>'+L.map(function(n,i){return '<g transform="translate('+(95+i*140)+' 55)">'+G[n]+'</g>'}).join("")+'</svg>';mn.insertBefore(d,mn.firstChild)}
+function tot(){var a=0,m=0;T.forEach(function(t,n){m+=t.q.length;a+=best[n]||0});var e=document.getElementById("tot");if(!e){e=document.createElement("div");e.id="tot";e.style.cssText="margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff3bf;font-weight:700";var mn=document.getElementById("menu");mn.insertBefore(e,mn.children[2]||null)}e.textContent="🏆 Toplam Puan: "+a+" / "+m}
+function show(x){if(x==="menu"){tot();hero()}["menu","game","end"].forEach(n=>$(n).classList.toggle("hide",n!==x))}
+function menu(){const g=$("grid");g.innerHTML="";
+T.forEach((t,n)=>{const b=document.createElement("button");b.className="t";b.style.background=col[n];
+const a=document.createElement("span");a.textContent=(IC[n]||"📘")+" "+t.n;const m=document.createElement("small");m.textContent=best[n]!=null?"⭐ "+best[n]+"/"+t.q.length:t.q.length+" soru";
+b.append(a,m);b.onclick=()=>start(n);g.appendChild(b)});show("menu")}
+function start(n){cur=n;i=0;s=0;k=0;$("ttl").textContent=(IC[n]||"")+" "+T[n].n.split(" ")[0];show("game");load()}
+function load(){const d=T[cur].q[i];locked=false;
+$("no").textContent=(i+1)+"/"+T[cur].q.length;$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("pb").style.width=(i/T[cur].q.length*100)+"%";$("q").textContent=d.q;$("msg").textContent="";$("nx").classList.add("hide");$("ops").innerHTML="";
+d.o.forEach((t,n)=>{const b=document.createElement("button");b.className="opt o"+n;
+b.innerHTML="<b>"+"ABCD"[n]+"</b><span></span>";b.lastChild.textContent=t;b.onclick=()=>pick(n);$("ops").appendChild(b)})}
+function pick(n){if(locked)return;locked=true;
+const d=T[cur].q[i],bs=$("ops").children;[...bs].forEach(b=>b.disabled=true);bs[d.c].classList.add("ok");
+if(n===d.c){k++;s++;$("msg").textContent="✅ Doğru!"}else{k=0;bs[n].classList.add("no");$("msg").textContent="❌ Doğru cevap: "+"ABCD"[d.c]}
+$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("nx").textContent=i===T[cur].q.length-1?"Sonucu Gör 🏁":"Sonraki ➜";$("nx").classList.remove("hide")}
+function next(){i++;if(i>=T[cur].q.length){if(best[cur]==null||s>best[cur])best[cur]=s;try{localStorage.setItem("best:"+SK,JSON.stringify(best))}catch(e){}
+$("et").textContent=T[cur].n;$("fs").textContent="⭐ "+s+" / "+T[cur].q.length;
+$("fm").textContent=s===T[cur].q.length?"Tam puan! Mükemmel! 🏆":s>=T[cur].q.length*.7?"Çok iyi! 👏":s>=T[cur].q.length*.4?"Fena değil, tekrar dene 💪":"Konuyu tekrar edip yeniden dene 📖";show("end")}else load()}
+menu();
+</script>
+</body></html>

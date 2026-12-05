@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimya Testleri</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#e6fcf5,#e7f5ff 50%,#fff9db);color:#2b2d42;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px;position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;z-index:0;pointer-events:none}
+body:before{width:220px;height:220px;background:#ffe3e3;top:-70px;left:-70px;opacity:.7}
+body:after{width:260px;height:260px;background:#d3f9d8;bottom:-90px;right:-90px;opacity:.7}
+.card{position:relative;z-index:1;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(120,80,160,.15);padding:22px;width:100%;max-width:680px;margin-top:8px}
+h1{margin:0 0 6px;font-size:28px;background:linear-gradient(90deg,#ff6b6b,#ffa94d,#51cf66,#339af0,#845ef7);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{line-height:1.5;margin:6px 0 14px}
+.list{display:grid;gap:14px}
+.c{display:flex;align-items:center;gap:14px;border:0;border-radius:20px;padding:16px;text-decoration:none;color:#2b2d42;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.c .e{flex:none;width:52px;height:52px;background:#fff;border-radius:16px;display:grid;place-items:center}
+.c b{display:block;font-size:20px}
+.c small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.g9{background:#ffe3e3}.g10{background:#d3f9d8}.g11{background:#d0ebff}.t1{background:#fff3bf}.t2{background:#d8f5a2}
+.back{background:#adb5bd;color:#fff;border:0;border-radius:99px;padding:10px 22px;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px}
+.hide{display:none!important}
+.soon{background:#f1f3f5;opacity:.7;cursor:default}
+.sc{font-weight:700;color:#5f3dc4;opacity:1!important}
+.tot{background:linear-gradient(90deg,#fff3bf,#ffe3e3);border-radius:20px;padding:14px 18px;margin-bottom:16px}
+.tot b{font-size:22px}
+.pb{height:10px;background:#fff;border-radius:99px;overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b6b,#ffd43b,#51cf66,#339af0)}
+.rs{background:none;border:0;color:#8b8fa8;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:14px}
+#sx{position:fixed;right:0;bottom:0;width:72px;height:72px;z-index:5;background:transparent}
+.md{position:fixed;inset:0;background:rgba(43,45,66,.45);display:grid;place-items:center;z-index:10;padding:20px}
+.mb{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:380px}
+.mb h3{margin:0 0 6px}.mb input{width:100%;border:2px solid #d0bfff;border-radius:14px;padding:12px;font-size:17px;margin:8px 0}
+.mr{display:flex;gap:10px;justify-content:flex-end}.mr button{border:0;border-radius:99px;padding:10px 20px;font-size:15px;font-weight:700;cursor:pointer}
+#mc{background:#e9ecef}#mo{background:#ff6b6b;color:#fff}#mo:disabled{opacity:.4}
+#mm{margin:4px 0;min-height:20px}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#2b2d42;color:#fff;border-radius:99px;padding:10px 20px;z-index:20;font-weight:700}
+footer{position:relative;z-index:1;margin-top:auto;padding-top:24px;font-size:11px;color:#8b8fa8;text-align:center;width:100%}
+</style></head>
+<body>
+<div class="card" id="grades">
+<div id="hero"></div>
+<h1>Kimya Testleri</h1>
+<p>Sınıfını seç ve teste başla!</p>
+<div class="tot"><b id="tp">🏆 Toplam Puan: 0</b><div class="pb"><i id="tb"></i></div></div>
+<div class="list">
+<button class="c g9" onclick="sh('v9')"><span class="e" data-i="atom"></span><span><b>9. Sınıf</b><small>3 tema · 20 konu · 200 soru</small><small class="sc" id="sg9"></small></span></button>
+<button class="c g10" onclick="sh('v10')"><span class="e" data-i="beaker"></span><span><b>10. Sınıf</b><small>3 tema · 21 konu · 210 soru</small><small class="sc" id="sg10"></small></span></button>
+<button class="c g11" onclick="sh('v11')"><span class="e" data-i="mol"></span><span><b>11. Sınıf</b><small>3 tema · 25 konu · 250 soru</small><small class="sc" id="sg11"></small></span></button>
+</div>
+<div style="text-align:center"><button class="rs" onclick="rst()">Puanları sıfırla</button></div>
+</div>
+<div class="card hide" id="v9"><h1>9. Sınıf</h1><p>Bir tema seç:</p><div class="list"><a class="c t1" href="kimya9_tema1.html"><span class="e" data-i="atom"></span><span><b>1. Tema: Etkileşim</b><small>8 konu · 80 soru</small><small class="sc" id="sf_kimya9_tema1"></small></span></a><a class="c t2" href="kimya9_tema2.html"><span class="e" data-i="mol"></span><span><b>2. Tema: Çeşitlilik</b><small>10 konu · 100 soru</small><small class="sc" id="sf_kimya9_tema2"></small></span></a><a class="c t1" href="kimya9_tema3.html"><span class="e" data-i="flask"></span><span><b>3. Tema: Sürdürülebilirlik</b><small>2 konu · 20 soru</small><small class="sc" id="sf_kimya9_tema3"></small></span></a></div><button class="back" onclick="sh('grades')">← Sınıflar</button></div>
+<div class="card hide" id="v10"><h1>10. Sınıf</h1><p>Bir tema seç:</p><div class="list"><a class="c t1" href="kimya10_tema1.html"><span class="e" data-i="atom"></span><span><b>1. Tema: Etkileşim</b><small>11 konu · 110 soru</small><small class="sc" id="sf_kimya10_tema1"></small></span></a><a class="c t2" href="kimya10_tema2.html"><span class="e" data-i="mol"></span><span><b>2. Tema: Çeşitlilik</b><small>8 konu · 80 soru</small><small class="sc" id="sf_kimya10_tema2"></small></span></a><a class="c t1" href="kimya10_tema3.html"><span class="e" data-i="flask"></span><span><b>3. Tema: Sürdürülebilirlik</b><small>2 konu · 20 soru</small><small class="sc" id="sf_kimya10_tema3"></small></span></a></div><button class="back" onclick="sh('grades')">← Sınıflar</button></div>
+<div class="card hide" id="v11"><h1>11. Sınıf</h1><p>Bir tema seç:</p><div class="list"><a class="c t1" href="kimya11_tema1.html"><span class="e" data-i="atom"></span><span><b>1. Tema: Etkileşim</b><small>8 konu · 80 soru</small><small class="sc" id="sf_kimya11_tema1"></small></span></a><a class="c t2" href="kimya11_tema2.html"><span class="e" data-i="mol"></span><span><b>2. Tema: Çeşitlilik</b><small>14 konu · 140 soru</small><small class="sc" id="sf_kimya11_tema2"></small></span></a><a class="c t1" href="kimya11_tema3.html"><span class="e" data-i="flask"></span><span><b>3. Tema: Sürdürülebilirlik</b><small>3 konu · 30 soru</small><small class="sc" id="sf_kimya11_tema3"></small></span></a></div><button class="back" onclick="sh('grades')">← Sınıflar</button></div>
+<div id="sx"></div>
+<div class="md hide" id="md"><div class="mb"><h3 id="mt"></h3><p id="mm"></p><input id="mi" autocomplete="off" autocapitalize="off"><div class="mr"><button id="mc">Vazgeç</button><button id="mo">Tamam</button></div></div></div>
+<footer>1982</footer>
+<script>
+var G={"flask": "<path d=\"M-8-26H8M-6-26V-6L-24 22Q-27 28-20 28H20Q27 28 24 22L6-6V-26\" stroke=\"#12b886\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-16 12H16L22 22Q24 26 19 26H-19Q-24 26-22 22Z\" fill=\"#ffd43b\"/>", "atom": "<circle r=\"6\" fill=\"#ff6b6b\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#339af0\" stroke-width=\"3\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#845ef7\" stroke-width=\"3\" transform=\"rotate(60)\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#51cf66\" stroke-width=\"3\" transform=\"rotate(120)\"/>", "beaker": "<path d=\"M-18-24V20Q-18 26-12 26H12Q18 26 18 20V-24\" stroke=\"#339af0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-17 0H17V20Q17 25 12 25H-12Q-17 25-17 20Z\" fill=\"#74c0fc\"/>", "mol": "<circle cx=\"-14\" cy=\"8\" r=\"11\" fill=\"#ff8787\"/><circle cx=\"14\" cy=\"8\" r=\"11\" fill=\"#74c0fc\"/><circle cy=\"-16\" r=\"9\" fill=\"#ffd43b\"/><path d=\"M-9-2L-4-9M9-2L4-9\" stroke=\"#2b2d42\" stroke-width=\"3\"/>", "elem": "<rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffe8cc\" stroke=\"#ff922b\" stroke-width=\"4\"/><text x=\"0\" y=\"9\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#e8590c\" font-family=\"sans-serif\">Fe</text>"};
+var FILES=["kimya9_tema1", "kimya9_tema2", "kimya9_tema3", "kimya10_tema1", "kimya10_tema2", "kimya10_tema3", "kimya11_tema1", "kimya11_tema2", "kimya11_tema3"];var M={"kimya9_tema1": 80, "kimya9_tema2": 100, "kimya9_tema3": 20, "kimya10_tema1": 110, "kimya10_tema2": 80, "kimya10_tema3": 20, "kimya11_tema1": 80, "kimya11_tema2": 140, "kimya11_tema3": 30};var PC={"kimya9_tema1": [10, 10, 10, 10, 10, 10, 10, 10], "kimya9_tema2": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10], "kimya9_tema3": [10, 10], "kimya10_tema1": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], "kimya10_tema2": [10, 10, 10, 10, 10, 10, 10, 10], "kimya10_tema3": [10, 10], "kimya11_tema1": [10, 10, 10, 10, 10, 10, 10, 10], "kimya11_tema2": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], "kimya11_tema3": [10, 10, 10]};var GR={"9": ["kimya9_tema1", "kimya9_tema2", "kimya9_tema3"], "10": ["kimya10_tema1", "kimya10_tema2", "kimya10_tema3"], "11": ["kimya11_tema1", "kimya11_tema2", "kimya11_tema3"]};var VIEWS=["grades", "v9", "v10", "v11"];
+function ic(n,s){return '<svg viewBox="-34 -34 68 68" width="'+(s||44)+'" height="'+(s||44)+'">'+G[n]+'</svg>'}
+function $(i){return document.getElementById(i)}
+(function(){var e=document.querySelectorAll("[data-i]");for(var i=0;i<e.length;i++)e[i].innerHTML=ic(e[i].getAttribute("data-i"));
+var L=["flask","atom","mol","beaker","elem"];$("hero").innerHTML='<svg viewBox="0 0 600 110" style="width:100%;height:auto;display:block;border-radius:20px;margin-bottom:12px"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fcf5"/><stop offset="1" stop-color="#d0ebff"/></linearGradient></defs><rect width="600" height="110" fill="url(#hg)"/><circle cx="40" cy="20" r="8" fill="#ffd43b"/><circle cx="560" cy="90" r="10" fill="#b2f2bb"/><circle cx="300" cy="14" r="6" fill="#ffc9c9"/>'+L.map(function(n,i){return '<g transform="translate('+(75+i*112)+' 55)">'+G[n]+'</g>'}).join("")+'</svg>'})();
+function b(f){try{var o=JSON.parse(localStorage.getItem("best:"+f+".html")||"{}"),s=0;for(var k in o)s+=o[k];return s}catch(e){return 0}}
+function set(id,a,m){var e=$(id);if(e)e.textContent="⭐ "+a+" / "+m}
+function render(){var all=0,mx=0;FILES.forEach(function(f){var s=b(f);all+=s;mx+=M[f];set("sf_"+f,s,M[f])});
+for(var g in GR){var a=0,m=0;GR[g].forEach(function(f){a+=b(f);m+=M[f]});if(GR[g].length)set("sg"+g,a,m)}
+$("tp").textContent="🏆 Toplam Puan: "+all+" / "+mx;$("tb").style.width=(mx?all/mx*100:0)+"%"}
+function ask(t,m,ph,pw,chk,go){$("mt").textContent=t;$("mm").textContent=m;var mi=$("mi"),mo=$("mo");mi.value="";mi.placeholder=ph;mi.type=pw?"password":"text";mo.disabled=!!chk;$("md").classList.remove("hide");setTimeout(function(){mi.focus()},50);
+mi.oninput=function(){if(chk)mo.disabled=mi.value.trim().toUpperCase()!==chk};
+$("mc").onclick=function(){$("md").classList.add("hide")};
+mo.onclick=function(){if(chk&&mi.value.trim().toUpperCase()!==chk)return;if(go(mi.value.trim())!==false)$("md").classList.add("hide")}}
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function rst(){ask("Puanlar silinsin mi?","Tüm puanlarınız kalıcı olarak silinecek. Onaylamak için kutuya SIFIRLA yazın.","SIFIRLA yazın",false,"SIFIRLA",function(){FILES.forEach(function(f){try{localStorage.removeItem("best:"+f+".html")}catch(e){}});render();toast("Puanlar sıfırlandı")})}
+function maxAll(){FILES.forEach(function(f){var o={};PC[f].forEach(function(c,i){o[i]=c});try{localStorage.setItem("best:"+f+".html",JSON.stringify(o))}catch(e){}})}
+var tp=[];$("sx").onclick=function(){var n=Date.now();tp=tp.filter(function(x){return n-x<1500});tp.push(n);if(tp.length>=3){tp=[];ask("Şifre","","Şifre",true,null,function(v){if(v==="1982"){maxAll();render();toast("🏆 Tüm puanlar maksimum!")}else{$("mm").textContent="Yanlış şifre";return false}})}};
+function sh(id){VIEWS.forEach(function(n){$(n).classList.toggle("hide",n!==id)})}
+window.addEventListener("pageshow",render);render();
+</script>
+</body></html>

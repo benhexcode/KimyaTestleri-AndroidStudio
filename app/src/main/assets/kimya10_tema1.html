@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kimya 10. Sınıf - Tema 1: Etkileşim Testleri</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#e6fcf5,#e7f5ff 50%,#fff9db);color:#2b2d42;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(60,100,180,.15);padding:22px;width:100%;max-width:680px;margin-top:8px}
+h1{margin:0 0 6px;font-size:26px;background:linear-gradient(90deg,#339af0,#845ef7,#ff6b6b,#ffa94d,#51cf66);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{line-height:1.5;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.t{border:0;border-radius:16px;padding:14px;text-align:left;font-size:15px;font-weight:600;cursor:pointer;color:#2b2d42;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.t small{font-weight:700;background:#fff;border-radius:99px;padding:3px 9px;flex:none}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px;gap:6px}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b6b,#ffd43b,#51cf66,#339af0);transition:width .3s}
+.q{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:16px;cursor:pointer;color:#2b2d42}
+.opt b{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.o0{background:#ffe3e3}.o1{background:#fff3bf}.o2{background:#d3f9d8}.o3{background:#d0ebff}
+.opt.ok{background:#51cf66;color:#fff;border-color:#2f9e44}
+.opt.no{background:#ff6b6b;color:#fff;border-color:#c92a2a}
+.btn{background:linear-gradient(90deg,#339af0,#845ef7);color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.g{background:#adb5bd}
+.msg{min-height:24px;font-weight:700;margin:4px 0}
+.big{font-size:52px;font-weight:800;text-align:center;margin:8px 0}
+footer{margin-top:auto;padding-top:24px;font-size:11px;color:#8b8fa8;text-align:center;width:100%}
+.hide{display:none}
+</style></head>
+<body>
+<div class="card" id="menu">
+<h1>⚗️ 10. Sınıf Kimya</h1>
+<p><b>1. TEMA: ETKİLEŞİM</b> — Bir konu seç, 10 soruluk testi çöz!</p>
+<div class="grid" id="grid"></div>
+</div>
+<div class="card hide" id="game">
+<div class="top"><span id="ttl"></span><span id="no"></span><span id="sc"></span><span id="st"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p class="q" id="q"></p>
+<div id="ops"></div>
+<div class="msg" id="msg"></div>
+<button class="btn hide" id="nx" onclick="next()">Sonraki ➜</button>
+<button class="btn g" onclick="menu()">☰ Konular</button>
+</div>
+<div class="card hide" id="end">
+<h1 id="et"></h1>
+<div class="big" id="fs"></div>
+<p id="fm" style="text-align:center"></p>
+<div style="text-align:center"><button class="btn" onclick="start(cur)">Tekrar 🔁</button><button class="btn g" onclick="menu()">☰ Konular</button></div>
+</div>
+<div style="text-align:center;margin-top:18px"><a href="index.html" style="display:inline-block;background:#fff;color:#5f3dc4;border:2px solid #d0bfff;border-radius:99px;padding:8px 20px;font-size:14px;font-weight:700;text-decoration:none">🏠 Sınıf Seçimi</a></div>
+<footer>1982</footer>
+<script>
+const T=[
+["1.1 Kimyasal Değişimin Göstergeleri",`Hangisi kimyasal değişimin bir göstergesi olabilir?|Şeklin değişmesi|Boyun değişmesi|Gaz çıkışı|Hacmin değişmesi|2
+Tepkimede yeni bir katının oluşmasına ne denir?|Süblimleşme|Çökelek oluşumu|Buharlaşma|Erime|1
+Demirin paslanması hangi değişimdir?|Hâl değişimi|Kimyasal değişim|Fiziksel değişim|Çözünme|1
+Buzun erimesi hangi değişimdir?|Çökelme|Yanma|Fiziksel değişim|Kimyasal değişim|2
+Hangisi kimyasal değişimdir?|Suyun donması|Sütün ekşimesi|Tuzun suda çözünmesi|Kâğıdın yırtılması|1
+Kimyasal değişimde atomlara ne olur?|Yok olur|Başka elemente dönüşür|Çekirdekleri parçalanır|Yeniden düzenlenir, türleri değişmez|3
+Tepkimede renk değişimi neyi gösterebilir?|Sıcaklığın sabit kaldığını|Kütlenin kaybolduğunu|Yeni madde oluştuğunu|Fiziksel değişimi|2
+Isı veya ışık açığa çıkması neyin göstergesi olabilir?|Yalnızca çözünmenin|Hâl değişiminin|Kimyasal değişimin|Karışımın|2
+Kimyasal değişimde madde çeşidi nasıl değişir?|Artar ama aynı kalır|Azalır|Değişir|Değişmez|2
+Gaz çıkışı gözlenen tepkimeye örnek hangisidir?|Şekerin suda çözünmesi|Suyun donması|Kabartma tozu ve sirke|Buzun erimesi|2`],
+["1.2 Tepkimelerin Tanecik Modeli",`Kimyasal tepkimede ne gerçekleşir?|Atomların yok olması|Çekirdek bölünmesi|Atomların yeniden düzenlenmesi|Atomların başka elemente dönüşmesi|2
+Tepkimede kırılan ve oluşan yapılar nelerdir?|Nötronlar|Kimyasal bağlar|Protonlar|Çekirdekler|1
+Tepkimeye giren maddelere ne denir?|Katalizörler|Girenler (tepkenler)|Çözücüler|Ürünler|1
+Tepkimede oluşan maddelere ne denir?|Çözücüler|Ayraçlar|Girenler|Ürünler|3
+Tepkime sırasında toplam atom sayısı nasıldır?|Azalır|Artar|Korunur|Sıfırlanır|2
+Çarpışma modeline göre tepkime için ne gerekir?|Taneciklerin ayrılması|Taneciklerin etkin çarpışması|Işık yayılması|Taneciklerin durması|1
+Bir tepkime modeli nasıl sınanır?|Hiç sınanmaz|Reklamla|Farklı tepkimelerde kanıtlarla|Tahminle|2
+Model kanıtlara uymuyorsa ne yapılır?|Hiçbir şey yapılmaz|Deney iptal edilir|Kanıtlar görmezden gelinir|Model geliştirilir|3
+Atomlar kimyasal tepkimede nasıl davranır?|Sayıları değişir|Sayıları ve türleri korunur|Türleri değişir|Kaybolur|1
+Sembolik gösterim ne işe yarar?|Kütle ölçer|Sıcaklık ölçer|Tepkimeyi formüllerle ifade eder|Yalnız renk gösterir|2`],
+["1.3 Tepkime Türleri",`İki çözeltinin karışımından katı oluşan tepkime türü hangisidir?|Yanma|Çökelme tepkimesi|Hâl değişimi|Süblimleşme|1
+Elektron alışverişinin olduğu tepkime türü hangisidir?|Asit–baz|Yükseltgenme–indirgenme|Çözünme|Çökelme|1
+Asit ile baz arasındaki tepkimeye ne denir?|Nötrleşme|Yanma|Redoks|Çökelme|0
+Yükseltgenmede elektronlara ne olur?|Proton verilir|Elektron verilir|Değişmez|Elektron alınır|1
+İndirgenmede elektronlara ne olur?|Elektron verilir|Elektron alınır|Nötron alınır|Proton verilir|1
+Asit–baz tepkimesinde genellikle hangi ürünler oluşur?|Yalnız gaz|Tuz ve su|Gaz ve katı|Yalnız katı|1
+AgNO₃ ve NaCl çözeltileri karışınca ne oluşur?|Gaz|Işık|Su buharı|AgCl çökeleği|3
+Magnezyumun yanması hangi tür tepkimedir?|Çözünme|Yükseltgenme–indirgenme|Asit–baz|Çökelme|1
+Çökelme tepkimesinin göstergelerinden biri nedir?|Bulanıklık veya katı oluşumu|Hâl değişimi|Işık yayılması|Sıcaklığın sabit kalması|0
+HCl ile NaOH tepkimesinden ne elde edilir?|H₂ ve Cl₂|Na ve Cl|NaOH ve HCl|NaCl ve H₂O|3`],
+["1.4 Mol Kavramı",`1 mol madde kaç tanecik içerir?|1,6 × 10⁻¹⁹|6,02 × 10²²|6,02 × 10²³|3,01 × 10²³|2
+6,02 × 10²³ sayısına ne denir?|Faraday sabiti|Avogadro sayısı|Boltzmann sabiti|Planck sabiti|1
+Mol nedir?|Kütle birimi|Hacim birimi|Madde miktarı birimi|Sıcaklık birimi|2
+Bir elementin atom kütlesi ile 1 mol atomunun gram kütlesi arasındaki ilişki nedir?|Hep 1 g'dır|Farklıdır|Sayısal olarak eşittir|Hep 12 g'dır|2
+1 mol C atomu kaç gramdır? (C = 12)|24 g|12 g|6 g|1 g|1
+2 mol H₂O molekülü kaç tanecik içerir?|18 × 10²³|3,01 × 10²³|12,04 × 10²³|6,02 × 10²³|2
+Mol sayısı hangi simgeyle gösterilir?|M|m|n|V|2
+Aynı mol sayısındaki farklı maddeler hangi bakımdan aynıdır?|Kütle|Renk|Tanecik sayısı|Hacim|2
+0,5 mol atom kaç tanecik içerir?|6,02 × 10²³|3,01 × 10²³|1 × 10²³|1,2 × 10²⁴|1
+Mol kavramı neden gereklidir?|Taneciklerin sayısını kütle üzerinden ifade etmek için|Işık ölçmek için|Renk belirlemek için|Sıcaklık ölçmek için|0`],
+["1.5 Mol, Kütle ve Tanecik İlişkisi",`Mol sayısı hangi formülle bulunur?|n = m × MA|n = m / MA|n = m + MA|n = MA / m|1
+Mol kütlesi 18 g/mol olan sudan 36 g kaç moldür?|2|18|1|0,5|0
+44 g CO₂ kaç moldür? (C = 12, O = 16)|2|0,5|44|1|3
+2 mol O₂ kaç gramdır? (O = 16)|128 g|64 g|16 g|32 g|1
+Mol sayısı ile tanecik sayısı arasındaki ilişki nedir?|Doğru orantılı|Kare orantılı|İlişkisiz|Ters orantılı|0
+Mol kütlesi sabitken mol sayısı ile kütle arasındaki ilişki nedir?|İlişkisiz|Üstel|Doğru orantılı|Ters orantılı|2
+1 mol CH₄'te kaç mol H atomu vardır?|1|8|2|4|3
+0,2 mol H₂SO₄ kaç mol O atomu içerir?|0,4|0,8|1|0,2|1
+3,01 × 10²³ tane O₂ molekülü kaç moldür?|0,25|0,5|1|2|1
+Mol sayısı hesabında hangi büyüklükler kullanılır?|Sıcaklık ve ses|Kütle ve mol kütlesi|Renk ve koku|Hacim ve renk|1`],
+["1.6 Tepkime Denklemlerinin Denkleştirilmesi",`Denkleştirmede hangi korunum ilkesi kullanılır?|Sıcaklığın korunumu|Rengin korunumu|Atom sayısının korunumu|Hacmin korunumu|2
+H₂ + O₂ → H₂O denkleştirilince H₂'nin katsayısı kaçtır?|1|4|2|3|2
+H₂ + O₂ → H₂O denkleştirilince H₂O'nun katsayısı kaçtır?|3|2|4|1|1
+Denkleştirmede neyi değiştirebiliriz?|Alt indisleri|Katsayıları|Formülleri|Elementleri|1
+N₂ + H₂ → NH₃ denkleştirilince NH₃'ün katsayısı kaçtır?|2|3|4|1|0
+CH₄ + O₂ → CO₂ + H₂O denkleştirilince O₂'nin katsayısı kaçtır?|2|1|4|3|0
+Katsayılar neyi gösterir?|Yalnız atom sayısını|Kütleyi|Molekül veya mol sayısı oranını|Sıcaklığı|2
+Denkleşmiş tepkimede sol ve sağ taraf için ne söylenir?|Atom sayıları farklıdır|Atom sayıları eşittir|Kütleleri farklıdır|Renkleri aynıdır|1
+Mg + O₂ → MgO denkleştirilince MgO'nun katsayısı kaçtır?|1|3|2|4|2
+Alt indis değiştirilirse ne olur?|Katsayı değişir|Madde değişir|Hiçbir şey olmaz|Tepkime hızlanır|1`],
+["1.7 Tepkimelerde Madde Miktarı (Stokiyometri)",`Denkleşmiş tepkimede katsayılar neyi verir?|Yalnız kütle oranlarını|Renk oranlarını|Mol oranlarını|Yalnız hacim oranlarını|2
+2H₂ + O₂ → 2H₂O tepkimesinde 4 mol H₂ kaç mol O₂ ile tepkimeye girer?|1|2|8|4|1
+2H₂ + O₂ → 2H₂O tepkimesinde 1 mol O₂ kaç mol H₂O oluşturur?|4|2|0,5|1|1
+N₂ + 3H₂ → 2NH₃ tepkimesinde 6 mol H₂ kaç mol NH₃ verir?|6|4|2|3|1
+Sınırlayıcı bileşen nedir?|Önce biten ve ürün miktarını belirleyen|Fazla kalan madde|Katalizör|Ürün|0
+Tepkimeden sonra artan maddeye ne denir?|Katalizör|Sınırlayıcı bileşen|Ürün|Artan (fazla) tepken|3
+Stokiyometri nedir?|Tepkimede madde miktarı ilişkileri|Yoğunluk|Renk değişimi|Çözünme hızı|0
+C + O₂ → CO₂ tepkimesinde 2 mol C kaç mol CO₂ üretir?|2|0,5|1|4|0
+Kütlenin korunumu yasasını kim bulmuştur?|Boyle|Avogadro|Dalton|Lavoisier|3
+Toplam kütle tepkimeden önce ve sonra nasıldır?|Aynıdır|Artar|Sıfır olur|Azalır|0`],
+["1.8 Gazların Özellikleri",`Gazların belirli bir şekli var mıdır?|Vardır|Yoktur, kabın şeklini alır|Yalnız soğukken vardır|Yalnız basınç altında vardır|1
+Gazların hangi özelliği vardır?|Sıkıştırılabilirler|Sabit şekillidirler|Sabit hacimlidirler|Sıkıştırılamazlar|0
+Gaz basıncı neden oluşur?|Tanecik renginden|Yerçekiminden|Kabın hacminden|Taneciklerin kabın çeperine çarpmasından|3
+Gazlar birbirleriyle nasıl karışır?|Her oranda karışır|Karışmaz|Yalnız soğukta karışır|Yalnız basınçta karışır|0
+Gazlarda tanecikler arası uzaklık nasıldır?|Yoktur|Büyüktür|Sıvıdan azdır|Çok küçüktür|1
+Atmosfer basıncını ölçen alet hangisidir?|Termometre|Manometre|Barometre|Ampermetre|2
+Kapalı kaptaki gaz basıncını ölçen alet hangisidir?|Barometre|Voltmetre|Manometre|Termometre|2
+Gaz yoğunluğu sıvı yoğunluğuna göre nasıldır?|Eşittir|Çok daha büyüktür|Karşılaştırılamaz|Çok daha küçüktür|3
+Gazın hacmi neyi ifade eder?|Sıcaklığını|Bulunduğu kabın hacmini|Basıncını|Kütlesini|1
+Sıcaklık artınca gaz tanecikleri nasıl hareket eder?|Daha yavaş|Değişmez|Daha hızlı|Durur|2`],
+["1.9 Gaz Yasaları",`Sabit sıcaklıkta basınç–hacim ilişkisini kim bulmuştur?|Dalton|Avogadro|Charles|Boyle|3
+Boyle yasasına göre sabit sıcaklıkta basınç artınca hacim nasıl değişir?|Değişmez|Azalır|Artar|Sıfırlanır|1
+Charles yasasına göre sabit basınçta sıcaklık artınca hacim nasıl değişir?|Sıfırlanır|Değişmez|Artar|Azalır|2
+Avogadro yasasına göre sabit P ve T'de mol sayısı artınca hacim nasıl değişir?|Artar|Sıfırlanır|Azalır|Değişmez|0
+Gay-Lussac yasasına göre sabit hacimde sıcaklık artınca basınç nasıl değişir?|Azalır|Sıfırlanır|Artar|Değişmez|2
+Gaz yasalarında sıcaklık hangi birimle kullanılır?|Joule|Kelvin|Fahrenheit|Celsius|1
+0 °C kaç Kelvin'dir?|373|273|0|100|1
+Boyle yasasının P–V grafiği nasıldır?|Hiperbol|Doğru|Daire|Yatay çizgi|0
+Charles yasasında V–T (K) grafiği nasıldır?|Yatay çizgi|Hiperbol|Orijinden geçen doğru|Daire|2
+Gaz yasaları hangi kuramla açıklanır?|Kinetik teori|Çarpışma teorisi|Atom teorisi|Işık teorisi|0`],
+["1.10 İdeal Gaz Denklemi",`İdeal gaz denklemi hangisidir?|P = nRT·V|PV = nRT|PV = RT / n|P = V + nRT|1
+İdeal gaz denklemindeki R neyi ifade eder?|Basıncı|Sıcaklığı|İdeal gaz sabitini|Hacmi|2
+Normal koşullarda (0 °C, 1 atm) 1 mol ideal gazın hacmi kaç litredir?|24,5|11,2|1|22,4|3
+Oda koşullarında (25 °C, 1 atm) 1 mol gazın hacmi yaklaşık kaç litredir?|22,4|11,2|1|24,5|3
+İdeal gaz denklemi hangi yasaların birleşiminden elde edilir?|Dalton ve Lavoisier|Boyle, Charles ve Avogadro|Hess ve Raoult|Henry ve Graham|1
+Gerçek gazlar hangi koşulda ideale yaklaşır?|Yüksek basınçta|Düşük basınç ve yüksek sıcaklıkta|Yüksek basınç ve düşük sıcaklıkta|Düşük sıcaklıkta|1
+İdeal gaz tanecikleri arasında çekim kuvveti var mıdır?|Sıvı gibidir|Çok büyüktür|Yoktur|Vardır|2
+İdeal gazda tanecik hacmi nasıl kabul edilir?|Çok büyüktür|İhmal edilir|Kabın hacmine eşittir|Belirleyicidir|1
+PV = nRT'de n ve T sabitse P ile V arasındaki ilişki nedir?|İlişkisizdir|Eşittir|Doğru orantılıdır|Ters orantılıdır|3
+Sıcaklık iki katına çıkarsa (sabit P ve n) hacim ne olur?|2 katına çıkar|Değişmez|4 katına çıkar|Yarıya iner|0`],
+["1.11 Gazlarda Difüzyon ve Efüzyon",`Gazın küçük bir delikten dışarı çıkmasına ne denir?|Efüzyon|Çözünme|Buharlaşma|Difüzyon|0
+Gazların birbiri içinde yayılmasına ne denir?|Süblimleşme|Efüzyon|Yoğunlaşma|Difüzyon|3
+Graham yasasına göre hafif gaz nasıl yayılır?|Hiç yayılmaz|Daha yavaş|Daha hızlı|Aynı hızda|2
+H₂ ve O₂ gazlarından hangisi daha hızlı efüze olur?|Hiçbiri|Aynıdır|H₂|O₂|2
+Sıcaklık arttıkça difüzyon hızı nasıl değişir?|Değişmez|Artar|Azalır|Sıfırlanır|1
+Parfümün odaya yayılması neye örnektir?|Difüzyona|Çözünmeye|Yanmaya|Efüzyona|0
+Lastikten havanın yavaşça çıkması neye örnektir?|Çözünmeye|Difüzyona|Donmaya|Efüzyona|3
+Difüzyon hızı mol kütlesiyle nasıl değişir?|Değişmez|Sıfırlanır|Artar|Mol kütlesi arttıkça azalır|3
+Efüzyon hızı gazın hangi özelliğine bağlıdır?|Mol kütlesine ve sıcaklığa|Rengine|Zamana|Kabın şekline|0
+Kinetik teoriye göre gaz tanecikleri nasıl hareket eder?|Durur|Düzenli dizilir|Sürekli ve rastgele|Birbirine yapışır|2`]
+].map(([n,s])=>({n,q:s.split("\n").map(l=>{const a=l.split("|");return{q:a[0],o:a.slice(1,5),c:+a[5]}})}));
+const col=["#ffe3e3","#fff3bf","#d3f9d8","#d0ebff","#f3d9fa","#ffe8cc","#c5f6fa","#e5dbff","#ffdeeb","#d8f5a2","#fff0f6","#e6fcf5"];
+const SK=location.pathname.split("/").pop();let best={};try{best=JSON.parse(localStorage.getItem("best:"+SK)||"{}")}catch(e){}let cur,i,s,k,locked;
+const $=id=>document.getElementById(id);
+const IC=["👀", "🧩", "🔀", "🔢", "⚖️", "🧮", "🧪", "🎈", "📐", "🧷", "💨"];var G={"flask": "<path d=\"M-8-26H8M-6-26V-6L-24 22Q-27 28-20 28H20Q27 28 24 22L6-6V-26\" stroke=\"#12b886\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-16 12H16L22 22Q24 26 19 26H-19Q-24 26-22 22Z\" fill=\"#ffd43b\"/>", "atom": "<circle r=\"6\" fill=\"#ff6b6b\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#339af0\" stroke-width=\"3\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#845ef7\" stroke-width=\"3\" transform=\"rotate(60)\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#51cf66\" stroke-width=\"3\" transform=\"rotate(120)\"/>", "beaker": "<path d=\"M-18-24V20Q-18 26-12 26H12Q18 26 18 20V-24\" stroke=\"#339af0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-17 0H17V20Q17 25 12 25H-12Q-17 25-17 20Z\" fill=\"#74c0fc\"/>", "mol": "<circle cx=\"-14\" cy=\"8\" r=\"11\" fill=\"#ff8787\"/><circle cx=\"14\" cy=\"8\" r=\"11\" fill=\"#74c0fc\"/><circle cy=\"-16\" r=\"9\" fill=\"#ffd43b\"/><path d=\"M-9-2L-4-9M9-2L4-9\" stroke=\"#2b2d42\" stroke-width=\"3\"/>", "elem": "<rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffe8cc\" stroke=\"#ff922b\" stroke-width=\"4\"/><text x=\"0\" y=\"9\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#e8590c\" font-family=\"sans-serif\">Fe</text>"};
+function hero(){var mn=document.getElementById("menu");if(document.getElementById("hero"))return;var L={"kimya10_tema1":["flask","atom","mol","beaker"]}[SK.replace(".html","")]||["cell","dna","leaf","sun"];var d=document.createElement("div");d.id="hero";d.innerHTML='<svg viewBox="0 0 600 110" style="width:100%;height:auto;display:block;border-radius:20px;margin-bottom:12px"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#d0ebff"/></linearGradient></defs><rect width="600" height="110" fill="url(#hg)"/><circle cx="40" cy="20" r="8" fill="#ffd43b"/><circle cx="560" cy="90" r="10" fill="#b2f2bb"/><circle cx="300" cy="14" r="6" fill="#ffc9c9"/>'+L.map(function(n,i){return '<g transform="translate('+(95+i*140)+' 55)">'+G[n]+'</g>'}).join("")+'</svg>';mn.insertBefore(d,mn.firstChild)}
+function tot(){var a=0,m=0;T.forEach(function(t,n){m+=t.q.length;a+=best[n]||0});var e=document.getElementById("tot");if(!e){e=document.createElement("div");e.id="tot";e.style.cssText="margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff3bf;font-weight:700";var mn=document.getElementById("menu");mn.insertBefore(e,mn.children[2]||null)}e.textContent="🏆 Toplam Puan: "+a+" / "+m}
+function show(x){if(x==="menu"){tot();hero()}["menu","game","end"].forEach(n=>$(n).classList.toggle("hide",n!==x))}
+function menu(){const g=$("grid");g.innerHTML="";
+T.forEach((t,n)=>{const b=document.createElement("button");b.className="t";b.style.background=col[n];
+const a=document.createElement("span");a.textContent=(IC[n]||"📘")+" "+t.n;const m=document.createElement("small");m.textContent=best[n]!=null?"⭐ "+best[n]+"/"+t.q.length:t.q.length+" soru";
+b.append(a,m);b.onclick=()=>start(n);g.appendChild(b)});show("menu")}
+function start(n){cur=n;i=0;s=0;k=0;$("ttl").textContent=(IC[n]||"")+" "+T[n].n.split(" ")[0];show("game");load()}
+function load(){const d=T[cur].q[i];locked=false;
+$("no").textContent=(i+1)+"/"+T[cur].q.length;$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("pb").style.width=(i/T[cur].q.length*100)+"%";$("q").textContent=d.q;$("msg").textContent="";$("nx").classList.add("hide");$("ops").innerHTML="";
+d.o.forEach((t,n)=>{const b=document.createElement("button");b.className="opt o"+n;
+b.innerHTML="<b>"+"ABCD"[n]+"</b><span></span>";b.lastChild.textContent=t;b.onclick=()=>pick(n);$("ops").appendChild(b)})}
+function pick(n){if(locked)return;locked=true;
+const d=T[cur].q[i],bs=$("ops").children;[...bs].forEach(b=>b.disabled=true);bs[d.c].classList.add("ok");
+if(n===d.c){k++;s++;$("msg").textContent="✅ Doğru!"}else{k=0;bs[n].classList.add("no");$("msg").textContent="❌ Doğru cevap: "+"ABCD"[d.c]}
+$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("nx").textContent=i===T[cur].q.length-1?"Sonucu Gör 🏁":"Sonraki ➜";$("nx").classList.remove("hide")}
+function next(){i++;if(i>=T[cur].q.length){if(best[cur]==null||s>best[cur])best[cur]=s;try{localStorage.setItem("best:"+SK,JSON.stringify(best))}catch(e){}
+$("et").textContent=T[cur].n;$("fs").textContent="⭐ "+s+" / "+T[cur].q.length;
+$("fm").textContent=s===T[cur].q.length?"Tam puan! Mükemmel! 🏆":s>=T[cur].q.length*.7?"Çok iyi! 👏":s>=T[cur].q.length*.4?"Fena değil, tekrar dene 💪":"Konuyu tekrar edip yeniden dene 📖";show("end")}else load()}
+menu();
+</script>
+</body></html>

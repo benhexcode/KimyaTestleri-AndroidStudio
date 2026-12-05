@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kimya 9. Sınıf - Tema 2: Çeşitlilik Testleri</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#e6fcf5,#e7f5ff 50%,#fff9db);color:#2b2d42;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+.card{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(60,100,180,.15);padding:22px;width:100%;max-width:680px;margin-top:8px}
+h1{margin:0 0 6px;font-size:26px;background:linear-gradient(90deg,#339af0,#845ef7,#ff6b6b,#ffa94d,#51cf66);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{line-height:1.5;margin:6px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.t{border:0;border-radius:16px;padding:14px;text-align:left;font-size:15px;font-weight:600;cursor:pointer;color:#2b2d42;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.t small{font-weight:700;background:#fff;border-radius:99px;padding:3px 9px;flex:none}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px;gap:6px}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b6b,#ffd43b,#51cf66,#339af0);transition:width .3s}
+.q{font-size:19px;font-weight:700;margin:0 0 14px;line-height:1.4}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:16px;cursor:pointer;color:#2b2d42}
+.opt b{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.o0{background:#ffe3e3}.o1{background:#fff3bf}.o2{background:#d3f9d8}.o3{background:#d0ebff}
+.opt.ok{background:#51cf66;color:#fff;border-color:#2f9e44}
+.opt.no{background:#ff6b6b;color:#fff;border-color:#c92a2a}
+.btn{background:linear-gradient(90deg,#339af0,#845ef7);color:#fff;border:0;border-radius:99px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.g{background:#adb5bd}
+.msg{min-height:24px;font-weight:700;margin:4px 0}
+.big{font-size:52px;font-weight:800;text-align:center;margin:8px 0}
+footer{margin-top:auto;padding-top:24px;font-size:11px;color:#8b8fa8;text-align:center;width:100%}
+.hide{display:none}
+</style></head>
+<body>
+<div class="card" id="menu">
+<h1>⚗️ 9. Sınıf Kimya</h1>
+<p><b>2. TEMA: ÇEŞİTLİLİK</b> — Bir konu seç, 10 soruluk testi çöz!</p>
+<div class="grid" id="grid"></div>
+</div>
+<div class="card hide" id="game">
+<div class="top"><span id="ttl"></span><span id="no"></span><span id="sc"></span><span id="st"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p class="q" id="q"></p>
+<div id="ops"></div>
+<div class="msg" id="msg"></div>
+<button class="btn hide" id="nx" onclick="next()">Sonraki ➜</button>
+<button class="btn g" onclick="menu()">☰ Konular</button>
+</div>
+<div class="card hide" id="end">
+<h1 id="et"></h1>
+<div class="big" id="fs"></div>
+<p id="fm" style="text-align:center"></p>
+<div style="text-align:center"><button class="btn" onclick="start(cur)">Tekrar 🔁</button><button class="btn g" onclick="menu()">☰ Konular</button></div>
+</div>
+<div style="text-align:center;margin-top:18px"><a href="index.html" style="display:inline-block;background:#fff;color:#5f3dc4;border:2px solid #d0bfff;border-radius:99px;padding:8px 20px;font-size:14px;font-weight:700;text-decoration:none">🏠 Sınıf Seçimi</a></div>
+<footer>1982</footer>
+<script>
+const T=[
+["2.1 Metalik Bağ",`Metalik bağ hangi tanecikler arasında oluşur?|Katyon ve anyon|Metal ve ametal atomları|Metal katyonları ile elektron denizi|İki ametal atomu|2
+Metalik bağda "elektron denizi" neyi ifade eder?|Çekirdekteki nötronları|Metal atomlarının serbest dolaşan değerlik elektronlarını|Sabit proton yığınını|Anyonları|1
+Metaller elektriği neden iyi iletir?|Anyon içerdikleri için|Moleküler yapıda oldukları için|Serbest hareket eden elektronlar sayesinde|Nötron fazlalığı nedeniyle|2
+Metallerin tel ve levha hâline getirilebilmesinin nedeni nedir?|Kovalent ağ yapıları|İyonik bağ içermeleri|Bağın çok yönlü olması|Metalik bağın yönsüz olması|3
+Metalik bağın kuvveti neye bağlıdır?|Yalnızca renge|Katyon yüküne ve serbest elektron sayısına|Nötron sayısına|Yalnızca kütleye|1
+Benzer yarıçaplı Na ve Mg'dan hangisinin metalik bağı daha güçlüdür?|Na|Mg|Karşılaştırılamaz|Eşittir|1
+Metallerin parlak görünmesinin nedeni nedir?|Anyonların ışığı soğurması|Nötronların ışık yayması|Serbest elektronların ışığı yansıtması|Moleküllerin titreşmesi|2
+Metallerin ısıyı iyi iletmesi neye bağlıdır?|Düşük erime noktalarına|Sıvı olmalarına|Serbest elektronların hareketine|Düşük yoğunluklarına|2
+Metalik bağ hangi tür çekim kuvvetidir?|Kütle çekimi|Elektrostatik çekim|Manyetik itme|Nükleer kuvvet|1
+Oda koşullarında sıvı olan metal hangisidir?|Alüminyum|Cıva|Demir|Bakır|1`],
+["2.2 İyonik Bağ",`İyonik bağ hangi tanecikler arasında oluşur?|Katyon ve anyon|İki metal atomu|İki soy gaz atomu|İki ametal atomu|0
+İyonik bağ genellikle hangi elementler arasında oluşur?|İki ametal|İki soy gaz|Metal ve ametal|Metal ve soy gaz|2
+Na ve Cl arasında oluşan bileşiğin formülü nedir?|Na₂Cl|NaCl₂|NaCl|Na₂Cl₂|2
+Ca²⁺ ve F⁻ iyonlarından oluşan bileşiğin formülü nedir?|CaF|CaF₂|Ca₂F|Ca₂F₃|1
+Mg²⁺ ve O²⁻ iyonlarından oluşan bileşiğin formülü nedir?|Mg₂O|Mg₂O₂|MgO|MgO₂|2
+İyonik bileşikler katı hâlde elektriği nasıl iletir?|Her zaman iletir|İletmez|Yalnızca ısıtılınca iletir|İyi iletir|1
+İyonik bileşikler sıvı hâlde veya suda çözündüğünde ne yapar?|Yanar|Elektriği iletmez|Parlar|Elektriği iletir|3
+İyonik katıların erime noktaları genellikle nasıldır?|Çok düşüktür|Yüksektir|Gaz gibidir|Sıfırdır|1
+İyonik kristaller darbeyle neden kırılgandır?|Moleküllerin kayması nedeniyle|Aynı yüklü iyonların yan yana gelip itmesi nedeniyle|Gaz çıkışı nedeniyle|Metalik bağ içerdiği için|1
+İyonik kristal örgüde iyonlar nasıl dizilir?|Düzenli ve tekrarlı|Rastgele|Tek sıra hâlinde|Hareketli gaz hâlinde|0`],
+["2.3 Kovalent Bağ",`Kovalent bağ nasıl oluşur?|Proton paylaşımıyla|Elektronların ortaklaşa kullanılmasıyla|Elektron aktarımıyla|Elektron denizi oluşumuyla|1
+Kovalent bağ genellikle hangi atomlar arasında oluşur?|Ametal – ametal|Metal – ametal|Soy gaz – metal|Metal – metal|0
+H₂ molekülündeki bağ türü nedir?|Çift kovalent bağ|İyonik bağ|Üçlü kovalent bağ|Tekli kovalent bağ|3
+O₂ molekülündeki bağ nasıldır?|Çift kovalent bağ|Tekli kovalent bağ|Üçlü kovalent bağ|İyonik bağ|0
+N₂ molekülündeki bağ nasıldır?|Üçlü kovalent bağ|Metalik bağ|Çift kovalent bağ|Tekli kovalent bağ|0
+Aynı atomlar arasında bağ sayısı arttıkça bağ uzunluğu nasıl değişir?|Kısalır|Değişmez|Uzar|Sıfırlanır|0
+Aynı atomlar arasında bağ sayısı arttıkça bağ enerjisi nasıl değişir?|Sıfırlanır|Artar|Değişmez|Azalır|1
+Kovalent bağda ortaklaşa kullanılan elektronlara ne denir?|Proton çifti|Anyon çifti|Bağ yapan elektron çifti|Nötron çifti|2
+H₂O molekülündeki O–H bağı nasıl bir bağdır?|Apolar kovalent bağ|Polar kovalent bağ|Metalik bağ|İyonik bağ|1
+Bağ yapmamış elektron çiftine ne denir?|Proton çifti|Nötron çifti|Bağ çifti|Ortaklanmamış (yalnız) elektron çifti|3`],
+["2.4 Lewis Nokta Yapısı",`Lewis nokta yapısında noktalar neyi gösterir?|Değerlik (valans) elektronlarını|Protonları|Tüm elektronları|Nötronları|0
+H₂O molekülünün Lewis yapısında kaç bağ çifti vardır?|1|4|3|2|3
+Oktet kuralına göre atomlar kaç elektronla kararlı olmaya çalışır?|6|12|10|8|3
+CO₂ molekülünde C ile O arasındaki bağ nasıldır?|Üçlü bağ|Tekli bağ|Bağ yoktur|Çift bağ|3
+NH₃ molekülünde N atomu üzerinde kaç ortaklanmamış elektron çifti vardır?|1|0|2|3|0
+Cl₂ molekülünde kaç bağ çifti vardır?|1|2|3|0|0
+HCl molekülünde kaç bağ çifti vardır?|3|0|1|2|2
+CH₄ molekülünde C atomu kaç bağ yapar?|4|2|1|3|0
+Oksijen atomunun Lewis yapısında kaç nokta gösterilir?|2|4|8|6|3
+Hidrojen kararlı olmak için kaç elektrona ulaşır?|6|2|8|4|1`],
+["2.5 Molekül Polarlığı ve Apolarlığı",`Elektronegatiflikleri farklı iki atom arasındaki kovalent bağ nasıldır?|Metalik bağ|Apolar kovalent bağ|Polar kovalent bağ|İyonik bağ|2
+Aynı cins ametal atomları arasındaki bağ nasıldır?|Metalik bağ|İyonik bağ|Polar kovalent bağ|Apolar kovalent bağ|3
+CO₂ molekülü polar mıdır apolar mıdır?|İyoniktir|Polardır|Metaliktir|Apolardır|3
+H₂O molekülü polar mıdır apolar mıdır?|İyoniktir|Apolardır|Metaliktir|Polardır|3
+NH₃ molekülü polar mıdır apolar mıdır?|İyoniktir|Metaliktir|Polardır|Apolardır|2
+CH₄ molekülü polar mıdır apolar mıdır?|Metaliktir|İyoniktir|Polardır|Apolardır|3
+Polar moleküllerin özelliği nedir?|Kısmi pozitif ve kısmi negatif uçları vardır|İyon içerir|Hiç kutup içermez|Metal içerir|0
+Dipol momenti sıfır olan molekül nasıldır?|Polardır|Apolardır|Daima sıvıdır|Daima iyoniktir|1
+Aşağıdakilerden hangisi polar bir çözücüdür?|Benzen|Karbon tetraklorür|Su|Hekzan|2
+"Benzer benzeri çözer" ilkesine göre apolar maddeler nerede çözünür?|Suda|Apolar çözücüde|Asitte|Polar çözücüde|1`],
+["2.6 Bileşiklerin Adlandırılması",`NaCl bileşiğinin adı nedir?|Klorlu sodyum|Sodyum klorür|Sodyum klorat|Sodyum hipoklorit|1
+CaO bileşiğinin adı nedir?|Kalsiyum peroksit|Kalsiyum karbonat|Kalsiyum hidroksit|Kalsiyum oksit|3
+H₂O bileşiğinin sistematik adı hangisidir?|Hidrojen oksijen|Dihidrojen dioksit|Dihidrojen monoksit|Hidrojen peroksit|2
+CO₂ bileşiğinin adı nedir?|Monokarbon oksit|Karbon monoksit|Karbon oksit|Karbon dioksit|3
+CO bileşiğinin adı nedir?|Karbon dioksit|Karbon oksit|Karbon monoksit|Monokarbon dioksit|2
+Mg²⁺ iyonunun adı nedir?|Magnezyum klorür|Manganez iyonu|Magnetit|Magnezyum iyonu|3
+Cl⁻ iyonunun adı nedir?|Klor|Klorür|Klorat|Hipoklorit|1
+Kovalent bileşiklerin adlandırılmasında atom sayıları nasıl belirtilir?|Sayıyla yazılır|Hiç belirtilmez|Alfa, beta ile|Mono, di, tri gibi ön eklerle|3
+Al₂O₃ bileşiğinin adı nedir?|Dialüminyum trioksit|Alüminyum hidroksit|Alüminyum oksit|Alüminyum peroksit|2
+SO₂ bileşiğinin adı nedir?|Kükürt trioksit|Kükürt monoksit|Sülfür monoksit|Kükürt dioksit|3`],
+["2.7 Moleküller Arası Etkileşimler",`Hangisi moleküller arası bir etkileşimdir?|İyonik bağ|Hidrojen bağı|Kovalent bağ|Metalik bağ|1
+Apolar moleküller arasında hangi etkileşim bulunur?|Hidrojen bağı|London kuvvetleri|Dipol–dipol|İyon–dipol|1
+Polar moleküller arasında hangi etkileşim bulunur?|Dipol–dipol etkileşimi|Yalnızca kütle çekimi|Metalik bağ|İyonik bağ|0
+Hidrojen bağı hangi atomlara bağlı hidrojenle oluşur?|F, O, N|C, S, P|Cl, Br, I|Na, K, Ca|0
+Hangisinin molekülleri arasında hidrojen bağı vardır?|CH₄|CO₂|N₂|H₂O|3
+İyon–dipol etkileşimi hangi olayda görülür?|I₂'un benzende çözünmesinde|O₂'nin suda çözünmesinde|NaCl'nin suda çözünmesinde|CH₄'ün suda çözünmesinde|2
+Moleküller arası etkileşimler kimyasal bağlara göre nasıldır?|Daha güçlüdür|Yoktur|Aynı güçtedir|Daha zayıftır|3
+London kuvvetleri hangi moleküllerde bulunur?|Yalnız iyonik bileşiklerde|Yalnız polar moleküllerde|Tüm moleküllerde|Yalnız metallerde|2
+Moleküllerin büyüklüğü arttıkça London kuvvetleri nasıl değişir?|Azalır|Artar|Değişmez|Sıfırlanır|1
+Hangisi genellikle en zayıf moleküller arası etkileşimdir?|İyon–dipol|Dipol–dipol|London kuvvetleri|Hidrojen bağı|2`],
+["2.8 Katılar ve Özellikleri",`Atomları düzensiz dizilmiş katıya ne denir?|Metalik katı|Amorf katı|Kristal katı|İyonik katı|1
+Düzenli ve tekrarlı örgüsü olan katıya ne denir?|Amorf katı|Kristal katı|Plazma|Gaz|1
+Cam hangi tür katıdır?|Kristal|Amorf|İyonik kristal|Metalik kristal|1
+Elmas hangi tür kristaldir?|Metalik kristal|İyonik kristal|Moleküler kristal|Kovalent ağ kristali|3
+NaCl hangi tür kristaldir?|Kovalent kristal|Moleküler kristal|Metalik kristal|İyonik kristal|3
+Buz hangi tür kristaldir?|İyonik kristal|Metalik kristal|Kovalent ağ kristali|Moleküler kristal|3
+Bakır hangi tür kristaldir?|Kovalent ağ kristali|Metalik kristal|İyonik kristal|Moleküler kristal|1
+Amorf katıların erime davranışı nasıldır?|Erirken sıcaklık sabit kalır|Sabit erime noktası vardır|Belirli erime noktası yoktur, yumuşayarak erir|Hiç erimez|2
+Kristal katıların erime sıcaklığı nasıldır?|Sürekli değişir|Yoktur|Belirli ve sabittir|Belirsizdir|2
+Plastik çoğunlukla hangi tür katıdır?|İyonik|Metalik|Kristal|Amorf|3`],
+["2.9 Sıvılarda Kaynama Sıcaklığı",`Bir sıvının kaynama sıcaklığı neye bağlıdır?|Rengine|Moleküller arası etkileşime ve dış basınca|Hacmine|Yalnızca kabın şekline|1
+Dış basınç artarsa kaynama sıcaklığı nasıl değişir?|Artar|Değişmez|Sıfırlanır|Azalır|0
+Yüksek rakımda suyun kaynama sıcaklığı nasıldır?|Daha yüksektir|Daha düşüktür|Sıfırdır|Aynıdır|1
+Moleküller arası çekim kuvvetleri arttıkça kaynama sıcaklığı nasıl değişir?|Değişmez|Artar|Önce azalır|Azalır|1
+Saf suyun deniz seviyesindeki kaynama sıcaklığı nedir?|50 °C|212 °C|0 °C|100 °C|3
+Hangisinin kaynama sıcaklığı en yüksektir?|CH₄|N₂|H₂S|H₂O|3
+Saf bir madde kaynarken sıcaklığı nasıl değişir?|Artar|Azalır|Sabit kalır|Dalgalanır|2
+Düdüklü tencerede yemeğin hızlı pişmesinin nedeni nedir?|Isının azalması|Basıncın azalması|Yüksek basınçta kaynama sıcaklığının artması|Suyun azalması|2
+Uçucu sıvıların kaynama sıcaklığı genellikle nasıldır?|Yüksektir|Çok yüksektir|Düşüktür|Değişmez|2
+Sıcaklık arttıkça sıvının buharlaşma hızı nasıl değişir?|Sıfırlanır|Değişmez|Artar|Azalır|2`],
+["2.10 Sıvıların Yüzey Gerilimi",`Sıvı yüzeyinin gerilmiş bir zar gibi davranmasına ne denir?|Viskozite|Kaynama|Yüzey gerilimi|Buharlaşma|2
+Yüzey gerilimi neden oluşur?|Yerçekimi nedeniyle|Moleküller arası çekim kuvvetleri nedeniyle|Basınç nedeniyle|Isı nedeniyle|1
+Bazı böceklerin su üzerinde yürüyebilmesi neye bağlıdır?|Viskoziteye|Basınca|Yoğunluğa|Yüzey gerilimine|3
+Sıcaklık arttıkça yüzey gerilimi nasıl değişir?|Azalır|Değişmez|Sıfırlanır|Artar|0
+Moleküller arası etkileşim arttıkça yüzey gerilimi nasıl değişir?|Değişmez|Sıfırlanır|Artar|Azalır|2
+Deterjan suya eklenince yüzey gerilimi nasıl değişir?|Sıfırlanır|Artar|Değişmez|Azalır|3
+Yağmur damlalarının küresel olmasının nedeni nedir?|Yüzey gerilimi|Sıcaklık|Yoğunluk|Viskozite|0
+Su, aseton ve etanolden hangisinin yüzey gerilimi daha yüksektir?|Etanol|Aseton|Su|Hepsi eşittir|2
+Yüzey gerilimini azaltan maddelere ne denir?|Çözücü|Katalizör|Yüzey aktif maddeler|İndikatör|2
+Cıva damlasının küresel kalması hangi özelliğinden kaynaklanır?|Yüksek viskozite|Yüksek yüzey gerilimi|Düşük kaynama noktası|Düşük yoğunluk|1`]
+].map(([n,s])=>({n,q:s.split("\n").map(l=>{const a=l.split("|");return{q:a[0],o:a.slice(1,5),c:+a[5]}})}));
+const col=["#ffe3e3","#fff3bf","#d3f9d8","#d0ebff","#f3d9fa","#ffe8cc","#c5f6fa","#e5dbff","#ffdeeb","#d8f5a2","#fff0f6","#e6fcf5"];
+const SK=location.pathname.split("/").pop();let best={};try{best=JSON.parse(localStorage.getItem("best:"+SK)||"{}")}catch(e){}let cur,i,s,k,locked;
+const $=id=>document.getElementById(id);
+const IC=["🔩", "🧂", "🔗", "🔬", "🧲", "🏷️", "🫧", "💎", "🌡️", "💧"];var G={"flask": "<path d=\"M-8-26H8M-6-26V-6L-24 22Q-27 28-20 28H20Q27 28 24 22L6-6V-26\" stroke=\"#12b886\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-16 12H16L22 22Q24 26 19 26H-19Q-24 26-22 22Z\" fill=\"#ffd43b\"/>", "atom": "<circle r=\"6\" fill=\"#ff6b6b\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#339af0\" stroke-width=\"3\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#845ef7\" stroke-width=\"3\" transform=\"rotate(60)\"/><ellipse rx=\"28\" ry=\"11\" fill=\"none\" stroke=\"#51cf66\" stroke-width=\"3\" transform=\"rotate(120)\"/>", "beaker": "<path d=\"M-18-24V20Q-18 26-12 26H12Q18 26 18 20V-24\" stroke=\"#339af0\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M-17 0H17V20Q17 25 12 25H-12Q-17 25-17 20Z\" fill=\"#74c0fc\"/>", "mol": "<circle cx=\"-14\" cy=\"8\" r=\"11\" fill=\"#ff8787\"/><circle cx=\"14\" cy=\"8\" r=\"11\" fill=\"#74c0fc\"/><circle cy=\"-16\" r=\"9\" fill=\"#ffd43b\"/><path d=\"M-9-2L-4-9M9-2L4-9\" stroke=\"#2b2d42\" stroke-width=\"3\"/>", "elem": "<rect x=\"-24\" y=\"-24\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#ffe8cc\" stroke=\"#ff922b\" stroke-width=\"4\"/><text x=\"0\" y=\"9\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#e8590c\" font-family=\"sans-serif\">Fe</text>"};
+function hero(){var mn=document.getElementById("menu");if(document.getElementById("hero"))return;var L={"kimya9_tema2":["flask","atom","mol","beaker"]}[SK.replace(".html","")]||["cell","dna","leaf","sun"];var d=document.createElement("div");d.id="hero";d.innerHTML='<svg viewBox="0 0 600 110" style="width:100%;height:auto;display:block;border-radius:20px;margin-bottom:12px"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f6"/><stop offset="1" stop-color="#d0ebff"/></linearGradient></defs><rect width="600" height="110" fill="url(#hg)"/><circle cx="40" cy="20" r="8" fill="#ffd43b"/><circle cx="560" cy="90" r="10" fill="#b2f2bb"/><circle cx="300" cy="14" r="6" fill="#ffc9c9"/>'+L.map(function(n,i){return '<g transform="translate('+(95+i*140)+' 55)">'+G[n]+'</g>'}).join("")+'</svg>';mn.insertBefore(d,mn.firstChild)}
+function tot(){var a=0,m=0;T.forEach(function(t,n){m+=t.q.length;a+=best[n]||0});var e=document.getElementById("tot");if(!e){e=document.createElement("div");e.id="tot";e.style.cssText="margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff3bf;font-weight:700";var mn=document.getElementById("menu");mn.insertBefore(e,mn.children[2]||null)}e.textContent="🏆 Toplam Puan: "+a+" / "+m}
+function show(x){if(x==="menu"){tot();hero()}["menu","game","end"].forEach(n=>$(n).classList.toggle("hide",n!==x))}
+function menu(){const g=$("grid");g.innerHTML="";
+T.forEach((t,n)=>{const b=document.createElement("button");b.className="t";b.style.background=col[n];
+const a=document.createElement("span");a.textContent=(IC[n]||"📘")+" "+t.n;const m=document.createElement("small");m.textContent=best[n]!=null?"⭐ "+best[n]+"/"+t.q.length:t.q.length+" soru";
+b.append(a,m);b.onclick=()=>start(n);g.appendChild(b)});show("menu")}
+function start(n){cur=n;i=0;s=0;k=0;$("ttl").textContent=(IC[n]||"")+" "+T[n].n.split(" ")[0];show("game");load()}
+function load(){const d=T[cur].q[i];locked=false;
+$("no").textContent=(i+1)+"/"+T[cur].q.length;$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("pb").style.width=(i/T[cur].q.length*100)+"%";$("q").textContent=d.q;$("msg").textContent="";$("nx").classList.add("hide");$("ops").innerHTML="";
+d.o.forEach((t,n)=>{const b=document.createElement("button");b.className="opt o"+n;
+b.innerHTML="<b>"+"ABCD"[n]+"</b><span></span>";b.lastChild.textContent=t;b.onclick=()=>pick(n);$("ops").appendChild(b)})}
+function pick(n){if(locked)return;locked=true;
+const d=T[cur].q[i],bs=$("ops").children;[...bs].forEach(b=>b.disabled=true);bs[d.c].classList.add("ok");
+if(n===d.c){k++;s++;$("msg").textContent="✅ Doğru!"}else{k=0;bs[n].classList.add("no");$("msg").textContent="❌ Doğru cevap: "+"ABCD"[d.c]}
+$("sc").textContent="⭐ "+s;$("st").textContent="🔥 "+k;
+$("nx").textContent=i===T[cur].q.length-1?"Sonucu Gör 🏁":"Sonraki ➜";$("nx").classList.remove("hide")}
+function next(){i++;if(i>=T[cur].q.length){if(best[cur]==null||s>best[cur])best[cur]=s;try{localStorage.setItem("best:"+SK,JSON.stringify(best))}catch(e){}
+$("et").textContent=T[cur].n;$("fs").textContent="⭐ "+s+" / "+T[cur].q.length;
+$("fm").textContent=s===T[cur].q.length?"Tam puan! Mükemmel! 🏆":s>=T[cur].q.length*.7?"Çok iyi! 👏":s>=T[cur].q.length*.4?"Fena değil, tekrar dene 💪":"Konuyu tekrar edip yeniden dene 📖";show("end")}else load()}
+menu();
+</script>
+</body></html>
